@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import DOMPurify from 'dompurify'
 import { Marked } from 'marked'
 import logo from './assets/logo.png'
 import BUKU from './data/buku.json'
@@ -342,6 +343,9 @@ const md = new Marked({
   },
 })
 
+// Saringan terakhir sebelum HTML masuk ke halaman.
+const bersih = (html: string) => DOMPurify.sanitize(html, { USE_PROFILES: { html: true }, ADD_ATTR: ['target'], FORBID_TAGS: ['img', 'style', 'form'] })
+
 function Baca({ t, m, k, h, sudah, tandai, catatan, tulis }: { t: Topik; m: Topik['modul'][number]; k: number; h: number; sudah: boolean; tandai: () => void; catatan: string; tulis: (s: string) => void }) {
   const [daftar, setDaftar] = useState<string[] | null>()
   useEffect(() => {
@@ -352,7 +356,7 @@ function Baca({ t, m, k, h, sudah, tandai, catatan, tulis }: { t: Topik; m: Topi
   }, [t.id, m.n, m.judul, k])
   const total = daftar?.length ?? 1
   const ini = Math.min(Math.max(h || 0, 0), total - 1)
-  const isi = daftar === undefined ? undefined : daftar === null ? null : (md.parse(daftar[ini] ?? '') as string)
+  const isi = daftar === undefined ? undefined : daftar === null ? null : bersih(md.parse(daftar[ini] ?? '') as string)
   const akhir = ini === total - 1
   const ke = (n: number) => tautan(t.id, m.n, k) + (n ? `/${n + 1}` : '')
   const urut = SEMUA.findIndex((x) => x.id === kunci(t.id, m.n, k))
