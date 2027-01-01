@@ -115,7 +115,7 @@ export default function App() {
   const aktif = topik ? 'materi' : rute === 'kelola-gambar' || MENU.some(([id]) => id === rute) ? rute : 'beranda'
 
   return (
-    <div className={'kerangka' + (samping ? '' : ' tutup')}>
+    <div className={'kerangka' + (samping ? '' : ' tutup') + (topik ? ' belajar' : '')}>
       {!samping && <button className="buka-samping" onClick={() => setSamping(true)} aria-label="Buka menu samping">☰</button>}
       <aside>
         <button className="tutup-samping" onClick={() => setSamping(false)} aria-label="Tutup menu samping">«</button>
@@ -123,11 +123,13 @@ export default function App() {
           <img src={logo} alt="eloq" width={44} height={44} />
           <span>eloq <small>siber</small></span>
         </a>
+        {topik ? <SampingTopik key={topik.id} t={topik} no={modul?.n} k={modul ? k : undefined} selesai={selesai} /> : (
         <nav aria-label="Menu utama">
           {MENU.map(([id, nama]) => (
             <a key={id} href={'/' + id} aria-current={aktif === id ? 'page' : undefined}>{nama}</a>
           ))}
         </nav>
+        )}
         <button className="tema" onClick={() => setTema(tema === 'gelap' ? 'terang' : 'gelap')}>
           {tema === 'gelap' ? '☀ Mode terang' : '☾ Mode gelap'}
         </button>
@@ -298,6 +300,32 @@ function HalamanTopik({ t, selesai }: { t: Topik; selesai: string[] }) {
       </ul>
       <Atribusi t={t} />
     </>
+  )
+}
+
+// Saat membuka materi, menu kiri diganti susunan modul.
+function SampingTopik({ t, no, k, selesai }: { t: Topik; no?: number; k?: number; selesai: string[] }) {
+  // Di layar kecil daftar dilipat; pindah halaman menutupnya lagi.
+  const [lihat, setLihat] = useState(false)
+  useEffect(() => setLihat(false), [no, k])
+  return (
+    <div className="susunan">
+      <a className="balik" href="/materi">← Menu utama</a>
+      <a className="judul-topik" href={tautan(t.id)}>{t.nama}</a>
+      <button className="lipat" aria-expanded={lihat} onClick={() => setLihat(!lihat)}>Daftar modul {lihat ? '▴' : '▾'}</button>
+      <div className={'daftar-modul' + (lihat ? ' lihat' : '')}>
+        {t.modul.map((m) => (
+          <details key={`${m.n}-${m.n === no}`} name="samping" open={m.n === no}>
+            <summary>{m.judul}</summary>
+            {m.bagian.map((judul, i) => (
+              <a key={i} href={tautan(t.id, m.n, i)} aria-current={m.n === no && i === k ? 'page' : undefined}>
+                {judul}{selesai.includes(kunci(t.id, m.n, i)) ? ' ✓' : ''}
+              </a>
+            ))}
+          </details>
+        ))}
+      </div>
+    </div>
   )
 }
 
