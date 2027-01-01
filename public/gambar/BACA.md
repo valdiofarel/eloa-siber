@@ -4,6 +4,7 @@ Taruh gambar di sini. Nama file menentukan tempat munculnya (jpg, png, webp, ata
 
 | Tempat | Nama file |
 |---|---|
+| Gambar event | `event-jejama.jpg` (mengganti gambar bawaan) |
 | Sampul topik | `osint.jpg` |
 | Modul | `osint-modul1.jpg` |
 | Satu bagian | `osint-modul1-bagian2.jpg` |

@@ -456,8 +456,9 @@ function KelolaGambar() {
 function Acara() {
   const hariIni = new Date().toLocaleDateString('sv-SE')
   const datang = EVENT.filter((e) => e.sampai >= hariIni)
-  const kartu = (e: { nama: string; jadwal: string; info: string; url: string }) => (
-    <li key={e.nama}>
+  const kartu = (e: { id: string; nama: string; jadwal: string; info: string; url: string }) => (
+    <li key={e.id}>
+      <Gambar nama={`event-${e.id}`} alt="" kelas="gambar-event" />
       <h3>{e.nama}</h3>
       <p>{e.jadwal}</p>
       <p className="pengantar">{e.info}</p>

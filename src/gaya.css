@@ -117,3 +117,4 @@ nav.pindah .sesudah{text-align:right;align-items:flex-end}
 .acara li{flex:1 1 320px;max-width:560px;background:var(--kartu);border:1px solid var(--garis);border-radius:18px;padding:18px 22px}
 .acara h3{margin:0 0 6px;font-size:1.05rem}.acara p{margin:0 0 8px}
 @media(max-width:760px){.modul summary{flex-wrap:wrap}}
+.gambar-event{display:block;width:calc(100% + 44px);margin:-18px -22px 14px;aspect-ratio:8/3;object-fit:cover;border-radius:17px 17px 0 0}
