@@ -18,7 +18,7 @@ export async function ambilIsiBab(id: string): Promise<string> {
       /* lanjut ke file lokal */
     }
   }
-  const r = await fetch(`./buku/${id}.json`)
+  const r = await fetch(`/buku/${id}.json`)
   if (!r.ok) throw new Error('gagal memuat')
   return (await r.json()).isi
 }

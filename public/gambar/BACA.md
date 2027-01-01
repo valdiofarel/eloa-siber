@@ -9,5 +9,5 @@ Taruh gambar di sini. Nama file menentukan tempat munculnya (jpg, png, webp, ata
 | Satu bagian | `osint-modul1-bagian2.jpg` |
 
 Nama topik: penetration-test, osint, vulnerability-analysis, rag, mcp-dan-kali-linux, workflow.
-Daftar lengkap ada di halaman `/#gambar`. Ukuran yang pas: lebar 1200 px, di bawah 300 KB.
+Daftar lengkap ada di halaman `/kelola-gambar`. Ukuran yang pas: lebar 1200 px, di bawah 300 KB.
 Pakai gambar buatan sendiri atau yang lisensinya mengizinkan, karena repo ini publik.

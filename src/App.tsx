@@ -31,7 +31,7 @@ const cariGambar = (nama: string) => __GAMBAR__.find((f) => f.replace(/\.[^.]+$/
 
 function Gambar({ nama, alt, kelas }: { nama: string; alt: string; kelas: string }) {
   const f = cariGambar(nama)
-  return f ? <img className={kelas} src={'./gambar/' + encodeURIComponent(f)} alt={alt} loading="lazy" /> : null
+  return f ? <img className={kelas} src={'/gambar/' + encodeURIComponent(f)} alt={alt} loading="lazy" /> : null
 }
 
 const namaModul = (t: string, judul: string) => `${t}-modul${judul.match(/^Modul (\d+)/)?.[1]}`
@@ -49,13 +49,39 @@ function useSimpan<T>(nama: string, awal: T) {
   return [nilai, set] as const
 }
 
+// Alamat tanpa tanda #, memakai History API.
+const bacaRute = () => {
+  // Tautan lama (#materi, #t--osint--0--1) dialihkan ke alamat baru.
+  const lama = location.hash.slice(1)
+  if (lama) {
+    const baru = lama.startsWith('t--') ? 'materi/' + lama.slice(3).split('--').join('/') : lama === 'gambar' ? 'kelola-gambar' : lama
+    history.replaceState(null, '', '/' + baru)
+  }
+  return location.pathname.replace(/^\/+|\/+$/g, '') || 'beranda'
+}
+
 function useRute() {
-  const baca = () => location.hash.slice(1) || 'beranda'
-  const [rute, set] = useState(baca)
+  const [rute, set] = useState(bacaRute)
   useEffect(() => {
-    const ubah = () => { set(baca()); window.scrollTo(0, 0) }
+    const ubah = () => { set(bacaRute()); window.scrollTo(0, 0) }
+    // Klik tautan di dalam web tidak memuat ulang halaman.
+    const klik = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+      const a = (e.target as Element).closest('a')
+      const href = a?.getAttribute('href')
+      if (!a || a.target || !href?.startsWith('/') || href.startsWith('//')) return
+      e.preventDefault()
+      history.pushState(null, '', href)
+      ubah()
+    }
+    addEventListener('popstate', ubah)
     addEventListener('hashchange', ubah)
-    return () => removeEventListener('hashchange', ubah)
+    document.addEventListener('click', klik)
+    return () => {
+      removeEventListener('popstate', ubah)
+      removeEventListener('hashchange', ubah)
+      document.removeEventListener('click', klik)
+    }
   }, [])
   return rute
 }
@@ -68,8 +94,8 @@ const MENU = [
   ['glosarium', 'Kamus istilah'],
 ] as const
 
-// Alamat: t--topik, t--topik--modul, t--topik--modul--bagian
-const tautan = (t: string, n?: number, k?: number) => '#t--' + [t, n, k].filter((x) => x !== undefined).join('--')
+// Alamat: /materi/topik, /materi/topik/modul, /materi/topik/modul/bagian
+const tautan = (t: string, n?: number, k?: number) => '/materi/' + [t, n, k].filter((x) => x !== undefined).join('/')
 
 export default function App() {
   const rute = useRute()
@@ -80,24 +106,24 @@ export default function App() {
 
   useEffect(() => { document.documentElement.dataset.tema = tema }, [tema])
 
-  const [awal, idTopik, no, ke] = rute.split('--')
-  const topik = awal === 't' ? TOPIK.find((t) => t.id === idTopik) : undefined
+  const [awal, idTopik, no, ke] = rute.split('/')
+  const topik = awal === 'materi' ? TOPIK.find((t) => t.id === idTopik) : undefined
   const modul = topik && [...topik.modul, ...topik.lampiran].find((m) => String(m.n) === no)
   const k = Number(ke ?? 0)
-  const aktif = topik ? 'materi' : rute === 'gambar' || MENU.some(([id]) => id === rute) ? rute : 'beranda'
+  const aktif = topik ? 'materi' : rute === 'kelola-gambar' || MENU.some(([id]) => id === rute) ? rute : 'beranda'
 
   return (
     <div className={'kerangka' + (samping ? '' : ' tutup')}>
       {!samping && <button className="buka-samping" onClick={() => setSamping(true)} aria-label="Buka menu samping">☰</button>}
       <aside>
         <button className="tutup-samping" onClick={() => setSamping(false)} aria-label="Tutup menu samping">«</button>
-        <a className="merek" href="#beranda">
+        <a className="merek" href="/beranda">
           <img src={logo} alt="eloq" width={44} height={44} />
           <span>eloq <small>siber</small></span>
         </a>
         <nav aria-label="Menu utama">
           {MENU.map(([id, nama]) => (
-            <a key={id} href={'#' + id} aria-current={aktif === id ? 'page' : undefined}>{nama}</a>
+            <a key={id} href={'/' + id} aria-current={aktif === id ? 'page' : undefined}>{nama}</a>
           ))}
         </nav>
         <button className="tema" onClick={() => setTema(tema === 'gelap' ? 'terang' : 'gelap')}>
@@ -121,7 +147,7 @@ export default function App() {
           : aktif === 'peta' ? <Peta selesai={selesai} />
           : aktif === 'lab' ? <Lab />
           : aktif === 'glosarium' ? <Glosarium />
-          : aktif === 'gambar' ? <KelolaGambar />
+          : aktif === 'kelola-gambar' ? <KelolaGambar />
           : <Beranda selesai={selesai} />}
       </main>
     </div>
@@ -179,7 +205,7 @@ function Beranda({ selesai }: { selesai: string[] }) {
               <a className="tombol" href={tautan(lanjut.t.id, lanjut.m.n, lanjut.k)}>Buka materi</a>
             </>
           ) : (
-            <><h2>Semua bagian selesai</h2><p>Lanjutkan dengan praktik.</p><a className="tombol" href="#lab">Buka tempat latihan</a></>
+            <><h2>Semua bagian selesai</h2><p>Lanjutkan dengan praktik.</p><a className="tombol" href="/lab">Buka tempat latihan</a></>
           )}
         </div>
         <dl>
@@ -225,7 +251,7 @@ const Atribusi = ({ t, judul }: { t: Topik; judul?: string }) => {
 function HalamanTopik({ t, selesai }: { t: Topik; selesai: string[] }) {
   return (
     <>
-      <a className="balik" href="#materi">← Semua topik</a>
+      <a className="balik" href="/materi">← Semua topik</a>
       <h1>{t.nama}</h1>
       <p className="pengantar">{t.deskripsi}</p>
       <Gambar nama={t.id} alt={'Ilustrasi ' + t.nama} kelas="gambar-lebar" />
@@ -372,7 +398,7 @@ function Glosarium() {
   )
 }
 
-// Halaman bantu (#gambar): daftar nama file yang dipakai tiap topik dan modul.
+// Halaman bantu (/kelola-gambar): daftar nama file yang dipakai tiap topik dan modul.
 function KelolaGambar() {
   const baris = (nama: string, judul: string) => (
     <tr key={nama}><td>{judul}</td><td><code>{nama}.jpg</code></td><td>{cariGambar(nama) ? 'Sudah ada' : 'Belum'}</td></tr>

@@ -10,4 +10,4 @@ Web belajar keamanan siber. Materi diambil dari 6 buku AI Pentest karya Onno W. 
 `npm install`, lalu `npm run dev`.
 
 ## Online
-Setiap push ke `main` otomatis terbit di GitHub Pages.
+Setiap push ke `main` otomatis terbit di GitHub Pages. Untuk Vercel, impor repo ini; `vercel.json` sudah mengatur rewrite.
