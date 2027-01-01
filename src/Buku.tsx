@@ -19,7 +19,7 @@ const md = new Marked({
 const Atribusi = () => (
   <p className="atribusi">
     Karya Onno W. Purbo, lisensi <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>.
-    Diubah: dipecah per bab untuk dibaca di eloa siber.
+    Diubah: dipecah per bab untuk dibaca di eloq siber.
   </p>
 )
 

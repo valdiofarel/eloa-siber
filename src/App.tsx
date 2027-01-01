@@ -57,8 +57,8 @@ export default function App() {
     <div className="kerangka">
       <aside>
         <a className="merek" href="#dasbor">
-          <img src={logo} alt="eloa" width={44} height={44} />
-          <span>eloa <small>siber</small></span>
+          <img src={logo} alt="eloq" width={44} height={44} />
+          <span>eloq <small>siber</small></span>
         </a>
         <nav aria-label="Menu utama">
           {MENU.map(([id, nama]) => (

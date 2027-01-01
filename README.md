@@ -1,4 +1,4 @@
-# eloa siber
+# eloq siber
 
 ## Menjalankan di laptop
 1. Pasang Node.js versi LTS (nodejs.org).
