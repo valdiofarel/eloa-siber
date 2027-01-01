@@ -90,3 +90,9 @@ main{padding-top:22px}h1{font-size:1.55rem}
 .isi-buku table{display:block;overflow-x:auto;border-collapse:collapse}.isi-buku td,.isi-buku th{border:1px solid var(--garis);padding:6px 10px}
 .isi-buku pre code{overflow-wrap:normal}
 .baris .judul{flex:1;min-width:0}
+nav.pindah{display:flex;flex-direction:row;flex-wrap:wrap;gap:12px;margin-top:28px;width:100%;order:0;overflow:visible}
+nav.pindah a{flex:1 1 220px;display:flex;flex-direction:column;white-space:normal;background:var(--kartu);border:1px solid var(--garis);border-radius:14px;padding:12px 16px;font-size:1rem}
+nav.pindah a:hover{border-color:var(--biru);background:var(--kartu)}
+nav.pindah strong{color:var(--link)}
+nav.pindah span{color:var(--redup);font-weight:400;font-size:.9rem}
+nav.pindah .sesudah{text-align:right;align-items:flex-end}

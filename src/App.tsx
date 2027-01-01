@@ -304,10 +304,18 @@ function Baca({ t, m, k, sudah, tandai, catatan, tulis }: { t: Topik; m: Topik['
           </div>
         </>
       )}
-      <div className="aksi">
-        {lalu && <a href={tautan(lalu.t.id, lalu.m.n, lalu.k)}>← Sebelumnya</a>}
-        {berikut && <a href={tautan(berikut.t.id, berikut.m.n, berikut.k)}>Berikutnya: {berikut.judul}</a>}
-      </div>
+      <nav className="pindah" aria-label="Pindah bagian">
+        {lalu && (
+          <a href={tautan(lalu.t.id, lalu.m.n, lalu.k)}>
+            <strong>← Sebelumnya</strong><span>{lalu.judul}</span>
+          </a>
+        )}
+        {berikut && (
+          <a className="sesudah" href={tautan(berikut.t.id, berikut.m.n, berikut.k)}>
+            <strong>Berikutnya →</strong><span>{berikut.judul}</span>
+          </a>
+        )}
+      </nav>
     </article>
   )
 }
