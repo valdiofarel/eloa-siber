@@ -4,7 +4,7 @@ export function pecah(isi) {
   let kode = false
   for (const l of isi.split('\n')) {
     if (l.startsWith('```')) kode = !kode
-    const m = !kode && l.match(/^## +\**(\d+\.\d+\.?.*)$/)
+    const m = !kode && l.match(/^## +\**(\d+\.\d+\..*)$/)
     if (m) bagian.push({ judul: m[1].replace(/[*_\\]/g, '').trim(), isi: [] })
     else bagian[bagian.length - 1].isi.push(l)
   }

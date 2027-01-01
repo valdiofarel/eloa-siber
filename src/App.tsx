@@ -25,6 +25,19 @@ const TOPIK = [
 })
 type Topik = (typeof TOPIK)[number]
 
+// Gambar diambil dari folder public/gambar, dicocokkan lewat nama file (lihat public/gambar/BACA.md).
+declare const __GAMBAR__: string[]
+const cariGambar = (nama: string) => __GAMBAR__.find((f) => f.replace(/\.[^.]+$/, '').toLowerCase() === nama)
+
+function Gambar({ nama, alt, kelas }: { nama: string; alt: string; kelas: string }) {
+  const f = cariGambar(nama)
+  return f ? <img className={kelas} src={'./gambar/' + encodeURIComponent(f)} alt={alt} loading="lazy" /> : null
+}
+
+const namaModul = (t: string, judul: string) => `${t}-modul${judul.match(/^Modul (\d+)/)?.[1]}`
+// Lebar kotak mengikuti panjang teksnya.
+const lentur = (teks: string, dasar: number, per: number) => ({ flex: `${teks.length} 1 ${Math.round(dasar + teks.length * per)}px` })
+
 const kunci = (t: string, n: number, k: number) => `${t}/${n}/${k}`
 const SEMUA = TOPIK.flatMap((t) => t.modul.flatMap((m) => m.bagian.map((judul, k) => ({ t, m, k, judul, id: kunci(t.id, m.n, k) }))))
 
@@ -37,7 +50,7 @@ function useSimpan<T>(nama: string, awal: T) {
 }
 
 function useRute() {
-  const baca = () => location.hash.slice(1) || 'dasbor'
+  const baca = () => location.hash.slice(1) || 'beranda'
   const [rute, set] = useState(baca)
   useEffect(() => {
     const ubah = () => { set(baca()); window.scrollTo(0, 0) }
@@ -48,11 +61,11 @@ function useRute() {
 }
 
 const MENU = [
-  ['dasbor', 'Dasbor'],
+  ['beranda', 'Beranda'],
   ['materi', 'Materi'],
-  ['peta', 'Peta belajar'],
-  ['lab', 'Lab latihan'],
-  ['glosarium', 'Glosarium'],
+  ['peta', 'Alur belajar'],
+  ['lab', 'Tempat latihan'],
+  ['glosarium', 'Kamus istilah'],
 ] as const
 
 // Alamat: t--topik, t--topik--modul, t--topik--modul--bagian
@@ -60,8 +73,8 @@ const tautan = (t: string, n?: number, k?: number) => '#t--' + [t, n, k].filter(
 
 export default function App() {
   const rute = useRute()
-  const sistem = matchMedia('(prefers-color-scheme: dark)').matches ? 'gelap' : 'terang'
-  const [tema, setTema] = useSimpan<string>('eloq-tema', sistem)
+  const [tema, setTema] = useSimpan<string>('eloq-mode', 'terang')
+  const [samping, setSamping] = useSimpan<boolean>('eloq-samping', true)
   const [selesai, setSelesai] = useSimpan<string[]>('eloq-selesai', [])
   const [catatan, setCatatan] = useSimpan<Record<string, string>>('eloq-catatan', {})
 
@@ -71,12 +84,14 @@ export default function App() {
   const topik = awal === 't' ? TOPIK.find((t) => t.id === idTopik) : undefined
   const modul = topik && [...topik.modul, ...topik.lampiran].find((m) => String(m.n) === no)
   const k = Number(ke ?? 0)
-  const aktif = topik ? 'materi' : MENU.some(([id]) => id === rute) ? rute : 'dasbor'
+  const aktif = topik ? 'materi' : rute === 'gambar' || MENU.some(([id]) => id === rute) ? rute : 'beranda'
 
   return (
-    <div className="kerangka">
+    <div className={'kerangka' + (samping ? '' : ' tutup')}>
+      {!samping && <button className="buka-samping" onClick={() => setSamping(true)} aria-label="Buka menu samping">☰</button>}
       <aside>
-        <a className="merek" href="#dasbor">
+        <button className="tutup-samping" onClick={() => setSamping(false)} aria-label="Tutup menu samping">«</button>
+        <a className="merek" href="#beranda">
           <img src={logo} alt="eloq" width={44} height={44} />
           <span>eloq <small>siber</small></span>
         </a>
@@ -106,7 +121,8 @@ export default function App() {
           : aktif === 'peta' ? <Peta selesai={selesai} />
           : aktif === 'lab' ? <Lab />
           : aktif === 'glosarium' ? <Glosarium />
-          : <Dasbor selesai={selesai} />}
+          : aktif === 'gambar' ? <KelolaGambar />
+          : <Beranda selesai={selesai} />}
       </main>
     </div>
   )
@@ -117,9 +133,9 @@ const hitung = (t: Topik, selesai: string[]) => {
   return { jadi: ps.filter((x) => selesai.includes(x.id)).length, total: ps.length }
 }
 
-function Bar({ nilai, total, warna }: { nilai: number; total: number; warna: string }) {
+function Bar({ nilai, total }: { nilai: number; total: number }) {
   return (
-    <div className={'bar ' + warna} role="progressbar" aria-valuenow={nilai} aria-valuemin={0} aria-valuemax={total}>
+    <div className="bar" role="progressbar" aria-valuenow={nilai} aria-valuemin={0} aria-valuemax={total}>
       <i style={{ width: `${total ? (nilai / total) * 100 : 0}%` }} />
     </div>
   )
@@ -127,15 +143,16 @@ function Bar({ nilai, total, warna }: { nilai: number; total: number; warna: str
 
 function DaftarTopik({ selesai }: { selesai: string[] }) {
   return (
-    <ul className="bidang">
+    <ul className="kotak">
       {TOPIK.map((t) => {
         const h = hitung(t, selesai)
         return (
-          <li key={t.id}>
-            <a href={tautan(t.id)} className={t.warna}>
+          <li key={t.id} style={lentur(t.deskripsi, 160, 2)}>
+            <a href={tautan(t.id)}>
+              <Gambar nama={t.id} alt="" kelas="sampul" />
               <strong>{t.nama}</strong>
               <span>{t.deskripsi}</span>
-              <Bar nilai={h.jadi} total={h.total} warna={t.warna} />
+              <Bar nilai={h.jadi} total={h.total} />
               <em>{t.modul.length} modul, {h.jadi} dari {h.total} bagian selesai</em>
             </a>
           </li>
@@ -145,7 +162,7 @@ function DaftarTopik({ selesai }: { selesai: string[] }) {
   )
 }
 
-function Dasbor({ selesai }: { selesai: string[] }) {
+function Beranda({ selesai }: { selesai: string[] }) {
   const lanjut = SEMUA.find((x) => !selesai.includes(x.id))
   const jadi = SEMUA.filter((x) => selesai.includes(x.id)).length
   const modulJadi = TOPIK.flatMap((t) => t.modul.map((m) => m.bagian.every((_, k) => selesai.includes(kunci(t.id, m.n, k))))).filter(Boolean).length
@@ -162,12 +179,12 @@ function Dasbor({ selesai }: { selesai: string[] }) {
               <a className="tombol" href={tautan(lanjut.t.id, lanjut.m.n, lanjut.k)}>Buka materi</a>
             </>
           ) : (
-            <><h2>Semua bagian selesai</h2><p>Lanjutkan dengan lab latihan.</p><a className="tombol" href="#lab">Buka lab</a></>
+            <><h2>Semua bagian selesai</h2><p>Lanjutkan dengan praktik.</p><a className="tombol" href="#lab">Buka tempat latihan</a></>
           )}
         </div>
         <dl>
           <div><dt>Bagian selesai</dt><dd>{jadi}/{SEMUA.length}</dd></div>
-          <div><dt>Modul tuntas</dt><dd>{modulJadi}</dd></div>
+          <div><dt>Modul selesai</dt><dd>{modulJadi}</dd></div>
         </dl>
       </section>
       <h2>Topik</h2>
@@ -195,43 +212,48 @@ function Materi({ selesai }: { selesai: string[] }) {
   )
 }
 
-const Atribusi = () => (
-  <p className="atribusi">
-    Materi dari buku karya Onno W. Purbo, lisensi <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>.
-    Diubah: dipecah per modul dan bagian untuk eloq siber.
-  </p>
-)
+const Atribusi = ({ t, judul }: { t: Topik; judul?: string }) => {
+  const bab = judul?.match(/^Modul (\d+)/)?.[1]
+  return (
+    <p className="atribusi">
+      Sumber: Onno W. Purbo, <cite>{t.judulBuku}</cite> (2026){bab ? `, Bab ${bab}` : ''}. Lisensi{' '}
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>, dipecah per bagian untuk eloq siber.
+    </p>
+  )
+}
 
 function HalamanTopik({ t, selesai }: { t: Topik; selesai: string[] }) {
   return (
     <>
       <a className="balik" href="#materi">← Semua topik</a>
       <h1>{t.nama}</h1>
-      <p className="pengantar">{t.deskripsi} Sumber: buku {t.judulBuku}.</p>
+      <p className="pengantar">{t.deskripsi}</p>
+      <Gambar nama={t.id} alt={'Ilustrasi ' + t.nama} kelas="gambar-lebar" />
       {t.modul.map((m) => (
         <section key={m.n}>
           <h2>{m.judul}</h2>
-          <ul className="baris">
+          <Gambar nama={namaModul(t.id, m.judul)} alt={'Ilustrasi ' + m.judul} kelas="gambar-lebar" />
+          <ul className="kotak kecil">
             {m.bagian.map((judul, k) => {
               const ok = selesai.includes(kunci(t.id, m.n, k))
               return (
-                <li key={k}>
-                  <a href={tautan(t.id, m.n, k)}>
-                    <span className={'titik ' + t.warna + (ok ? ' penuh' : '')} aria-hidden />
-                    <span className="judul">{judul}</span>
-                    {ok && <em>Selesai</em>}
+                <li key={k} style={lentur(judul, 130, 2.4)}>
+                  <a href={tautan(t.id, m.n, k)} className={ok ? 'sudah' : undefined}>
+                    <span>{judul}</span>
+                    {ok && <em>Selesai ✓</em>}
                   </a>
                 </li>
               )
             })}
           </ul>
+          <Atribusi t={t} judul={m.judul} />
         </section>
       ))}
       <h2>Lampiran dan daftar pustaka</h2>
       <ul className="baris">
         {t.lampiran.map((m) => <li key={m.n}><a href={tautan(t.id, m.n, 0)}><span className="judul">{m.judul}</span></a></li>)}
       </ul>
-      <Atribusi />
+      <Atribusi t={t} />
     </>
   )
 }
@@ -268,8 +290,9 @@ function Baca({ t, m, k, sudah, tandai, catatan, tulis }: { t: Topik; m: Topik['
       <h1>{modul ? m.bagian[k] : m.judul}</h1>
       {isi === undefined && <p role="status">Memuat materi…</p>}
       {isi === null && <p role="status">Materi gagal dimuat. Periksa internet lalu muat ulang halaman.</p>}
+      {modul && <Gambar nama={`${namaModul(t.id, m.judul)}-bagian${k + 1}`} alt={'Ilustrasi ' + m.bagian[k]} kelas="gambar-lebar" />}
       {isi && <div className="isi-buku" dangerouslySetInnerHTML={{ __html: isi }} />}
-      <Atribusi />
+      <Atribusi t={t} judul={m.judul} />
       {modul && isi && (
         <>
           <label className="catatan">
@@ -299,7 +322,7 @@ const TAHAP = [
 function Peta({ selesai }: { selesai: string[] }) {
   return (
     <>
-      <h1>Peta belajar</h1>
+      <h1>Alur belajar</h1>
       <p className="pengantar">Urutan yang disarankan. Buku-buku ini mengandaikan kamu sudah mengenal dasar Linux, jaringan, dan Python.</p>
       <ol className="peta">
         {TAHAP.map(([nama, ket, ids]) => (
@@ -308,7 +331,7 @@ function Peta({ selesai }: { selesai: string[] }) {
             <p>{ket}</p>
             {TOPIK.filter((t) => (ids as readonly string[]).includes(t.id)).map((t) => {
               const h = hitung(t, selesai)
-              return <a key={t.id} className={'chip ' + t.warna} href={tautan(t.id)}>{t.nama} ({h.jadi}/{h.total})</a>
+              return <a key={t.id} className="chip" href={tautan(t.id)}>{t.nama} ({h.jadi}/{h.total})</a>
             })}
           </li>
         ))}
@@ -320,7 +343,7 @@ function Peta({ selesai }: { selesai: string[] }) {
 function Lab() {
   return (
     <>
-      <h1>Lab latihan</h1>
+      <h1>Tempat latihan</h1>
       <p className="pengantar">Tempat legal untuk praktik. Jangan pernah mencoba teknik serangan ke sistem tanpa izin.</p>
       <ul className="baris">
         {LAB.map((l) => <li key={l.url}><a href={l.url} target="_blank" rel="noreferrer"><span>{l.nama}</span><em>{l.isi}</em></a></li>)}
@@ -334,9 +357,32 @@ function Glosarium() {
   const hasil = GLOSARIUM.filter(([a, b]) => (a + b).toLowerCase().includes(cari.toLowerCase()))
   return (
     <>
-      <h1>Glosarium</h1>
+      <h1>Kamus istilah</h1>
       <input type="search" placeholder="Cari istilah" aria-label="Cari istilah" value={cari} onChange={(e) => setCari(e.target.value)} />
       {hasil.length ? <dl className="istilah">{hasil.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl> : <p>Istilah belum ada.</p>}
+    </>
+  )
+}
+
+// Halaman bantu (#gambar): daftar nama file yang dipakai tiap topik dan modul.
+function KelolaGambar() {
+  const baris = (nama: string, judul: string) => (
+    <tr key={nama}><td>{judul}</td><td><code>{nama}.jpg</code></td><td>{cariGambar(nama) ? 'Sudah ada' : 'Belum'}</td></tr>
+  )
+  return (
+    <>
+      <h1>Kelola gambar</h1>
+      <p className="pengantar">Unggah gambar dengan nama di bawah ini (boleh jpg, png, atau webp). Web diperbarui sekitar 2 menit kemudian. Gambar per bagian: tambahkan <code>-bagian2</code> di belakang nama modul.</p>
+      <p><a className="tombol" href="https://github.com/valdiofarel/eloa-siber/upload/main/public/gambar" target="_blank" rel="noreferrer">Unggah di GitHub</a></p>
+      {TOPIK.map((t) => (
+        <section key={t.id}>
+          <h2>{t.nama}</h2>
+          <div className="gulir"><table><tbody>
+            {baris(t.id, 'Sampul topik')}
+            {t.modul.map((m) => baris(namaModul(t.id, m.judul), m.judul))}
+          </tbody></table></div>
+        </section>
+      ))}
     </>
   )
 }
