@@ -72,3 +72,4 @@ main{padding-top:22px}h1{font-size:1.55rem}
 .isi-buku{overflow-wrap:anywhere}.isi-buku h2,.isi-buku h3{margin-top:1.8rem}
 .isi-buku table{display:block;overflow-x:auto;border-collapse:collapse}.isi-buku td,.isi-buku th{border:1px solid var(--garis);padding:6px 10px}
 .isi-buku pre code{overflow-wrap:normal}
+.baris .judul{flex:1;min-width:0}

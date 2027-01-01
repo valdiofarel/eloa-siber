@@ -2,6 +2,7 @@
 // Pakai: node scripts/impor-buku.mjs <folder-berisi-md>
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
+import { pecah } from '../src/data/pecah.js'
 
 const asal = process.argv[2]
 mkdirSync('public/buku', { recursive: true })
@@ -22,7 +23,7 @@ for (const file of readdirSync(asal).filter((f) => f.endsWith('.md')).sort()) {
     else kini?.isi.push(l)
   }
   const judul = 'AI Pentest: ' + nama
-  daftar.push({ id, judul, bab: bab.map((b) => b.judul) })
+  daftar.push({ id, judul, bab: bab.map((b) => ({ judul: b.judul, bagian: pecah(b.isi.join('\n').trim()).map((x) => x.judul) })) })
   bab.forEach((b, n) => {
     const isi = b.isi.join('\n').trim()
     writeFileSync(`public/buku/${id}-${n}.json`, JSON.stringify({ isi }))
@@ -31,4 +32,4 @@ for (const file of readdirSync(asal).filter((f) => f.endsWith('.md')).sort()) {
 }
 writeFileSync('src/data/buku.json', JSON.stringify(daftar, null, 1))
 writeFileSync('supabase/buku_bab.csv', baris.join('\n') + '\n')
-console.log(daftar.map((b) => `${b.judul}: ${b.bab.length} bagian`).join('\n'))
+console.log(daftar.map((b) => `${b.judul}: ${b.bab.length} bab, ${b.bab.reduce((n, x) => n + x.bagian.length, 0)} bagian`).join('\n'))

@@ -3,162 +3,1062 @@
   "id": "mcp-dan-kali-linux",
   "judul": "AI Pentest: MCP dan Kali Linux",
   "bab": [
-   "Bab 1. Paradigma Model Context Protocol Dan Agentic AI",
-   "Bab 2. Instalasi Dan Konfigurasi MCP Server Di Ubuntu",
-   "Bab 3. Membuat Custom MCP Server Sendiri Menggunakan Python",
-   "Bab 4. Integrasi MCP Dengan Ollama, Open Webui, Dan Anythingllm",
-   "Bab 5. Membangun Secure MCP Gateway Dan Human Approval",
-   "Bab 6. Instalasi Dan Integrasi Kali Linux MCP",
-   "Bab 7. Integrasi MCP, Python, Dan n8n Untuk AI Workflow",
-   "Bab 8. Final Project: Membangun Secure AI Pentest Copilot Berbasis MCP",
-   "Bab 9. Kesimpulan: Membangun AI Agent Yang Cerdas Dan Terkendali",
-   "Lampiran A. Arsitektur Sistem Yang Dibangun",
-   "Lampiran B. Perbedaan AI Tool Calling, MCP, API, Dan AI Agent",
-   "Lampiran C. Pembaruan Teknologi MCP 2026",
-   "Lampiran D. Matriks Kompatibilitas MCP Client",
-   "Lampiran E. Custom MCP Tools Yang Akan Dikembangkan",
-   "Lampiran F. Kali Linux Tools Yang Dipelajari",
-   "Lampiran G. Strategi Keamanan MCP",
-   "Lampiran H. Strategi Khusus Pengamanan Kali MCP",
-   "Lampiran I. Format Structured Tool Response",
-   "Lampiran J. Metodologi Benchmark MCP Dan Tool Calling",
-   "Lampiran K. Desain Dataset Pengujian MCP",
-   "Lampiran L. Potensi Penelitian Dan Novelty",
-   "Lampiran N. Software Dan Tools Utama",
-   "Lampiran O. Paket Source Code Pendamping Buku",
-   "Daftar Pustaka"
+   {
+    "judul": "Bab 1. Paradigma Model Context Protocol Dan Agentic AI",
+    "bagian": [
+     "Pengantar modul",
+     "1.1. Evolusi AI: Dari Chatbot Menuju AI Agent",
+     "1.2. Memahami AI Tool Calling dan Function Calling",
+     "1.3. Arsitektur Model Context Protocol",
+     "1.4. Arsitektur Local AI Pentest Copilot Berbasis MCP",
+     "1.5. Etika, Risiko, dan Keamanan AI yang Mampu Menjalankan Tools"
+    ]
+   },
+   {
+    "judul": "Bab 2. Instalasi Dan Konfigurasi MCP Server Di Ubuntu",
+    "bagian": [
+     "Pengantar modul",
+     "2.1. Menyiapkan Infrastruktur MCP Development",
+     "2.2. Instalasi Official MCP Python SDK",
+     "2.3. Instalasi dan Pengujian MCP Inspector",
+     "2.4. Instalasi MCP Server Siap Pakai",
+     "2.5. Deployment MCP Server Menggunakan Docker Compose"
+    ]
+   },
+   {
+    "judul": "Bab 3. Membuat Custom MCP Server Sendiri Menggunakan Python",
+    "bagian": [
+     "Pengantar modul",
+     "3.1. Membangun MCP Server Pertama",
+     "3.2. Mengembangkan MCP Tools, Resources, dan Prompts",
+     "3.3. Structured Input dan Output dengan Python serta Pydantic",
+     "3.4. Membangun MCP Server dengan Transport stdio dan Streamable HTTP",
+     "3.5. Membuat Python MCP Client dan Automated Test"
+    ]
+   },
+   {
+    "judul": "Bab 4. Integrasi MCP Dengan Ollama, Open Webui, Dan Anythingllm",
+    "bagian": [
+     "Pengantar modul",
+     "4.1. Mengintegrasikan Local LLM Tool Calling dengan MCP",
+     "4.2. Integrasi MCP Server dengan Open WebUI",
+     "4.3. Integrasi MCP Server dengan AnythingLLM",
+     "4.4. Mengintegrasikan MCP dengan Cybersecurity RAG",
+     "4.5. Benchmark Local LLM untuk MCP Tool Calling"
+    ]
+   },
+   {
+    "judul": "Bab 5. Membangun Secure MCP Gateway Dan Human Approval",
+    "bagian": [
+     "Pengantar modul",
+     "5.1. Threat Modeling untuk MCP Server dan AI Agent",
+     "5.2. Tool Registry, Input Validation, dan Scope Enforcement",
+     "5.3. Authentication, Authorization, dan Access Control",
+     "5.4. Membangun Human Approval Mechanism",
+     "5.5. Audit Trail, Evidence Integrity, dan Security Testing"
+    ]
+   },
+   {
+    "judul": "Bab 6. Instalasi Dan Integrasi Kali Linux MCP",
+    "bagian": [
+     "Pengantar modul",
+     "6.1. Membangun Kali Linux Environment di Ubuntu Server",
+     "6.2. Instalasi dan Audit Kali MCP Server",
+     "6.3. Mengembangkan Custom Kali MCP dengan Python",
+     "6.4. Integrasi Kali MCP dengan Secure MCP Gateway dan Local AI",
+     "6.5. Hardening Kali MCP dan Isolated Laboratory Testing"
+    ]
+   },
+   {
+    "judul": "Bab 7. Integrasi MCP, Python, Dan n8n Untuk AI Workflow",
+    "bagian": [
+     "Pengantar modul",
+     "7.1. Arsitektur Agentic Workflow dengan n8n",
+     "7.2. Instalasi dan Konfigurasi MCP Integration pada n8n",
+     "7.3. Mengintegrasikan Python Services dan MCP Tools",
+     "7.4. Human-in-the-Loop Workflow",
+     "7.5. Membangun Evidence Analysis Workflow"
+    ]
+   },
+   {
+    "judul": "Bab 8. Final Project: Membangun Secure AI Pentest Copilot Berbasis MCP",
+    "bagian": [
+     "Pengantar modul",
+     "8.1. Merancang Integrated AI Pentest Copilot",
+     "8.2. Membangun Security Evidence MCP Toolkit",
+     "8.3. AI-Assisted Analysis Berbasis MCP dan RAG",
+     "8.4. Benchmark dan Security Acceptance Test",
+     "8.5. Packaging, Reproducibility, dan Deployment Documentation"
+    ]
+   },
+   {
+    "judul": "Bab 9. Kesimpulan: Membangun AI Agent Yang Cerdas Dan Terkendali",
+    "bagian": [
+     "Pengantar modul",
+     "9.1. Dari Local AI Menuju Tool-Augmented Intelligence",
+     "9.2. MCP sebagai Fondasi Interoperabilitas AI",
+     "9.3. Efektivitas dan Keterbatasan AI-Assisted Security Tools",
+     "9.4. Keamanan, Otorisasi, dan Akuntabilitas Agentic AI",
+     "9.5. Roadmap Menuju AI-Assisted Penetration Testing Professional"
+    ]
+   },
+   {
+    "judul": "Lampiran A. Arsitektur Sistem Yang Dibangun",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran B. Perbedaan AI Tool Calling, MCP, API, Dan AI Agent",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran C. Pembaruan Teknologi MCP 2026",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran D. Matriks Kompatibilitas MCP Client",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran E. Custom MCP Tools Yang Akan Dikembangkan",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran F. Kali Linux Tools Yang Dipelajari",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran G. Strategi Keamanan MCP",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran H. Strategi Khusus Pengamanan Kali MCP",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran I. Format Structured Tool Response",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran J. Metodologi Benchmark MCP Dan Tool Calling",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran K. Desain Dataset Pengujian MCP",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran L. Potensi Penelitian Dan Novelty",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran N. Software Dan Tools Utama",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran O. Paket Source Code Pendamping Buku",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Daftar Pustaka",
+    "bagian": [
+     "Isi modul"
+    ]
+   }
   ]
  },
  {
   "id": "osint",
   "judul": "AI Pentest: OSINT",
   "bab": [
-   "Bab 1. Paradigma AI-Assisted OSINT Dan Attack Surface Discovery",
-   "Bab 2. Membangun Infrastruktur OSINT Dan Reconnaissance Lab",
-   "Bab 3. AI-Assisted DNS Intelligence Menggunakan Python",
-   "Bab 4. RDAP, Domain Registration, IP Address, Dan ASN Intelligence",
-   "Bab 5. TLS, HTTP, Dan Public Metadata Intelligence",
-   "Bab 6. Membangun Custom OSINT MCP Server Menggunakan Python",
-   "Bab 7. AI-Assisted Reconnaissance Dan Asset Inventory",
-   "Bab 8. Integrated AI OSINT Workflow, n8n, Dan Final Project",
-   "Bab 9. Kesimpulan: Menuju Evidence-Driven AI Cybersecurity Intelligence",
-   "Lampiran A. Arsitektur Sistem AI OSINT",
-   "Lampiran B. Custom OSINT MCP Tools Yang Akan Dikembangkan",
-   "Lampiran C. Sumber OSINT Dan Standar Teknis",
-   "Lampiran D. Desain Database OSINT Dan Asset Inventory",
-   "Lampiran E. Strategi Entity Resolution Dan Asset Correlation",
-   "Lampiran F. Metodologi Benchmark Dan Evaluasi AI OSINT",
-   "Lampiran G. Desain Ground Truth Dataset",
-   "Lampiran H. Potensi Penelitian Dan Novelty",
-   "Lampiran I. Software Dan Tools Utama",
-   "Lampiran J. Paket Source Code Pendamping Buku",
-   "Daftar Pustaka"
+   {
+    "judul": "Bab 1. Paradigma AI-Assisted OSINT Dan Attack Surface Discovery",
+    "bagian": [
+     "Pengantar modul",
+     "1.1. Evolusi OSINT dalam Cyber Security dan Penetration Testing",
+     "1.2. Memahami Passive OSINT, Active Reconnaissance, dan Attack Surface",
+     "1.3. Memahami Sumber Informasi Internet",
+     "1.4. Arsitektur Local AI OSINT Copilot",
+     "1.5. Etika, Legalitas, Privasi, dan Keterbatasan OSINT"
+    ]
+   },
+   {
+    "judul": "Bab 2. Membangun Infrastruktur OSINT Dan Reconnaissance Lab",
+    "bagian": [
+     "Pengantar modul",
+     "2.1. Menyiapkan Infrastruktur OSINT pada Ubuntu Server",
+     "26.04 LTS",
+     "2.2. Membangun Isolated OSINT Laboratory",
+     "2.3. Instalasi OSINT Tools dan Python Libraries",
+     "2.4. Merancang Database OSINT dan Evidence Storage",
+     "2.5. Scope Management, Laboratory Validation, dan Troubleshooting"
+    ]
+   },
+   {
+    "judul": "Bab 3. AI-Assisted DNS Intelligence Menggunakan Python",
+    "bagian": [
+     "Pengantar modul",
+     "3.1. Memahami DNS sebagai Sumber Cybersecurity Intelligence",
+     "3.2. Mengembangkan Python DNS Collector Menggunakan dnspython",
+     "3.3. Analisis DNS Configuration dan Digital Asset Relationships",
+     "3.4. AI-Assisted DNS Analysis Menggunakan Local LLM",
+     "3.5. DNS Intelligence Validation dan Benchmark"
+    ]
+   },
+   {
+    "judul": "Bab 4. RDAP, Domain Registration, IP Address, Dan ASN Intelligence",
+    "bagian": [
+     "Pengantar modul",
+     "4.1. Evolusi WHOIS Menuju Registration Data Access Protocol",
+     "4.2. Mengembangkan Python RDAP Client",
+     "4.3. Domain Registration Intelligence",
+     "4.4. IP Address dan Autonomous System Intelligence",
+     "4.5. AI-Assisted RDAP Analysis dan Evidence Validation"
+    ]
+   },
+   {
+    "judul": "Bab 5. TLS, HTTP, Dan Public Metadata Intelligence",
+    "bagian": [
+     "Pengantar modul",
+     "5.1. TLS Certificate dan Certificate Transparency",
+     "5.2. Python TLS Certificate Analysis",
+     "5.3. HTTP Metadata dan Web Application Intelligence",
+     "5.4. Public Document Metadata Analysis",
+     "5.5. AI-Assisted Metadata Correlation"
+    ]
+   },
+   {
+    "judul": "Bab 6. Membangun Custom OSINT MCP Server Menggunakan Python",
+    "bagian": [
+     "Pengantar modul",
+     "6.1. Merancang Arsitektur Custom OSINT MCP",
+     "6.2. Mengintegrasikan Python OSINT Modules Menjadi MCP Tools",
+     "6.3. Deployment OSINT MCP Server Menggunakan Docker Compose",
+     "6.4. Mengintegrasikan OSINT MCP dengan Open WebUI dan AnythingLLM",
+     "6.5. Mengamankan OSINT MCP Server"
+    ]
+   },
+   {
+    "judul": "Bab 7. AI-Assisted Reconnaissance Dan Asset Inventory",
+    "bagian": [
+     "Pengantar modul",
+     "7.1. Merancang Evidence-Based Reconnaissance Workflow",
+     "7.2. AI-Assisted Reconnaissance pada Penetration Testing Laboratory",
+     "7.3. Entity Resolution dan Asset Correlation",
+     "7.4. Membangun Attack Surface Inventory",
+     "7.5. Attack Surface Change Detection dan Inventory Validation"
+    ]
+   },
+   {
+    "judul": "Bab 8. Integrated AI OSINT Workflow, n8n, Dan Final Project",
+    "bagian": [
+     "Pengantar modul",
+     "8.1. Integrasi Custom OSINT MCP dengan n8n",
+     "8.2. AI-Assisted Attack Surface Analysis",
+     "8.3. Automated OSINT Reporting",
+     "8.4. Benchmark dan Validasi Keakuratan AI OSINT",
+     "8.5. Final Project: Membangun Local AI OSINT Copilot"
+    ]
+   },
+   {
+    "judul": "Bab 9. Kesimpulan: Menuju Evidence-Driven AI Cybersecurity Intelligence",
+    "bagian": [
+     "Pengantar modul",
+     "9.1. Dari Information Gathering Menuju AI-Assisted Intelligence",
+     "9.2. Efektivitas dan Keterbatasan AI dalam OSINT",
+     "9.3. Pentingnya Asset Visibility dan Attack Surface Awareness",
+     "9.4. Kedaulatan Data, Etika, dan Keamanan AI OSINT",
+     "9.5. Roadmap Menuju AI-Assisted Vulnerability Discovery"
+    ]
+   },
+   {
+    "judul": "Lampiran A. Arsitektur Sistem AI OSINT",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran B. Custom OSINT MCP Tools Yang Akan Dikembangkan",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran C. Sumber OSINT Dan Standar Teknis",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran D. Desain Database OSINT Dan Asset Inventory",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran E. Strategi Entity Resolution Dan Asset Correlation",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran F. Metodologi Benchmark Dan Evaluasi AI OSINT",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran G. Desain Ground Truth Dataset",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran H. Potensi Penelitian Dan Novelty",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran I. Software Dan Tools Utama",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran J. Paket Source Code Pendamping Buku",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Daftar Pustaka",
+    "bagian": [
+     "Isi modul"
+    ]
+   }
   ]
  },
  {
   "id": "penetration-test",
   "judul": "AI Pentest: Penetration Test",
   "bab": [
-   "Bab 1. Paradigma AI-Assisted Penetration Testing",
-   "Bab 2. Membangun Infrastruktur AI Dan Penetration Test Lab",
-   "Bab 3. Membangun AI Lokal Untuk Penetration Testing",
-   "Bab 4. Membangun Cybersecurity Knowledge Base Dengan RAG",
-   "Bab 5. Membuat MCP Server Sendiri Menggunakan Python",
-   "Bab 6. Integrasi Kali Linux Dengan Local AI Melalui MCP",
-   "Bab 7. AI-Assisted OSINT Dan Attack Surface Discovery",
-   "Bab 8. AI-Assisted Vulnerability Discovery Dan Validation",
-   "Bab 9. Membangun AI Pentest Workflow Dengan n8n Dan Python",
-   "Bab 10. Kesimpulan: Masa Depan AI-Assisted Penetration Testing",
-   "Lampiran A: Software Dan Tools Utama",
-   "Lampiran B: Paket Source Code Pendamping Buku",
-   "Daftar Pustaka"
+   {
+    "judul": "Bab 1. Paradigma AI-Assisted Penetration Testing",
+    "bagian": [
+     "Pengantar modul",
+     "1.1. Evolusi Penetration Testing: Dari Manual Testing Menuju AI Pentest Copilot",
+     "1.2. Memahami LLM, RAG, Tool Calling, MCP, dan Agentic AI",
+     "1.3. Arsitektur Local-First AI untuk Penetration Testing",
+     "1.4. Metodologi AI-Assisted Penetration Testing Profesional",
+     "1.5. Etika, Keamanan, dan Keterbatasan AI Pentest Agent"
+    ]
+   },
+   {
+    "judul": "Bab 2. Membangun Infrastruktur AI Dan Penetration Test Lab",
+    "bagian": [
+     "Pengantar modul",
+     "2.1. Menyiapkan Ubuntu Server 26.04 LTS untuk AI dan Cybersecurity",
+     "2.2. Instalasi Docker Engine, Docker Compose, dan NVIDIA Container Toolkit",
+     "2.3. Deployment AI Pentest Stack Menggunakan Docker Compose",
+     "2.4. Membangun Server Korban dan Laboratorium Terisolasi",
+     "2.5. Python Scripting untuk Preflight Check, Deployment Validation, dan Troubleshooting"
+    ]
+   },
+   {
+    "judul": "Bab 3. Membangun AI Lokal Untuk Penetration Testing",
+    "bagian": [
+     "Pengantar modul",
+     "3.1. Instalasi Ollama dan Pemilihan Local LLM",
+     "3.2. Mengoperasikan AI Lokal Menggunakan Open WebUI",
+     "3.3. Mengoperasikan AI Agent Menggunakan AnythingLLM",
+     "3.4. Pemrograman Local AI Menggunakan Python dan Ollama API",
+     "3.5. Benchmark dan Evaluasi Kemampuan Local LLM untuk Cybersecurity"
+    ]
+   },
+   {
+    "judul": "Bab 4. Membangun Cybersecurity Knowledge Base Dengan RAG",
+    "bagian": [
+     "Pengantar modul",
+     "4.1. Membangun Corpus Cybersecurity dari Sumber Primer",
+     "4.2. Python Scripting untuk Konversi PDF, Markdown, dan Document Processing",
+     "4.3. Membangun Embedding Pipeline dengan Ollama dan PostgreSQL/pgvector",
+     "4.4. Integrasi RAG dengan AnythingLLM dan Open WebUI",
+     "4.5. Evaluasi RAG, Grounded Answer, dan Deteksi Halusinasi AI"
+    ]
+   },
+   {
+    "judul": "Bab 5. Membuat MCP Server Sendiri Menggunakan Python",
+    "bagian": [
+     "Pengantar modul",
+     "5.1. Arsitektur Model Context Protocol dan AI Tool Calling",
+     "5.2. Instalasi MCP Python SDK dan Pengujian Menggunakan MCP Inspector",
+     "5.3. Membuat Custom MCP Server dengan Python",
+     "5.4. Integrasi Custom MCP dengan Open WebUI dan AnythingLLM",
+     "5.5. Membangun Security Policy untuk MCP Server"
+    ]
+   },
+   {
+    "judul": "Bab 6. Integrasi Kali Linux Dengan Local AI Melalui MCP",
+    "bagian": [
+     "Pengantar modul",
+     "6.1. Membangun Kali Linux Environment dalam Docker",
+     "6.2. Instalasi, Audit, dan Konfigurasi Kali MCP Server",
+     "6.3. Mengembangkan Python MCP Tools untuk Security Assessment",
+     "6.4. Menghubungkan Kali MCP dengan Open WebUI dan AnythingLLM",
+     "6.5. Mengamankan AI-to-Kali Integration"
+    ]
+   },
+   {
+    "judul": "Bab 7. AI-Assisted OSINT Dan Attack Surface Discovery",
+    "bagian": [
+     "Pengantar modul",
+     "7.1. Konsep OSINT, Attack Surface, dan Asset Inventory",
+     "7.2. Membuat Python Tools untuk Pengumpulan Informasi Aset",
+     "7.3. Membangun Custom OSINT MCP Gateway",
+     "7.4. AI-Assisted Reconnaissance dan Analisis Attack Surface",
+     "7.5. Membangun Asset Inventory dan Evidence-Based Security Intelligence"
+    ]
+   },
+   {
+    "judul": "Bab 8. AI-Assisted Vulnerability Discovery Dan Validation",
+    "bagian": [
+     "Pengantar modul",
+     "8.1. AI-Assisted Network dan Web Security Assessment",
+     "8.2. Python Scripting untuk Parsing dan Normalisasi Hasil Security Tools",
+     "8.3. Korelasi Kerentanan Menggunakan CVE, CWE, CVSS, dan Security Advisory",
+     "8.4. AI-Assisted Vulnerability Validation pada DVWA dan OWASP Juice Shop",
+     "8.5. Evidence Collection, Risk Assessment, Remediation, dan Retesting"
+    ]
+   },
+   {
+    "judul": "Bab 9. Membangun AI Pentest Workflow Dengan n8n Dan Python",
+    "bagian": [
+     "Pengantar modul",
+     "9.1. Instalasi dan Konfigurasi n8n untuk Local AI Automation",
+     "9.2. Integrasi n8n dengan Python, MCP, dan Cybersecurity Knowledge Base",
+     "9.3. Membangun AI-Assisted Pentest Workflow End-to-End",
+     "9.4. Automated Pentest Reporting Menggunakan Local LLM",
+     "9.5. Final Project: Membangun AI Pentest Copilot Sendiri"
+    ]
+   },
+   {
+    "judul": "Bab 10. Kesimpulan: Masa Depan AI-Assisted Penetration Testing",
+    "bagian": [
+     "Pengantar modul",
+     "10.1. Dari Pengguna AI Menjadi Pengembang AI Cybersecurity",
+     "10.2. Efektivitas, Keterbatasan, dan Kematangan AI Pentest Copilot",
+     "10.3. Kedaulatan Data dan Masa Depan Local AI dalam Cybersecurity",
+     "10.4. Tantangan Keamanan Agentic AI dan Autonomous Security Testing",
+     "10.5. Roadmap Pengembangan AI Cybersecurity Generasi Berikutnya"
+    ]
+   },
+   {
+    "judul": "Lampiran A: Software Dan Tools Utama",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran B: Paket Source Code Pendamping Buku",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Daftar Pustaka",
+    "bagian": [
+     "Isi modul"
+    ]
+   }
   ]
  },
  {
   "id": "rag",
   "judul": "AI Pentest: RAG",
   "bab": [
-   "Bab 1. Paradigma Retrieval-Augmented Generation Untuk Cybersecurity",
-   "Bab 2. Instalasi Dan Konfigurasi Postgresql/Pgvector Di Ubuntu Server",
-   "Bab 3. Membangun Cybersecurity Knowledge Base Dari Sumber Primer",
-   "Bab 4. Python Scripting Untuk Konversi PDF Ke Markdown Dan Document Processing",
-   "Bab 5. Membangun Embedding Pipeline Dengan Ollama Dan Pgvector",
-   "Bab 6. Membangun RAG Engine Sendiri Menggunakan Python",
-   "Bab 7. Integrasi RAG Dengan Open Webui, Anythingllm, MCP, Dan n8n",
-   "Bab 8. Evidence-Based Security Analysis Dan Validasi Halusinasi AI",
-   "Lampiran A. Arsitektur Cybersecurity RAG Yang Dibangun",
-   "Lampiran B. Sumber Cybersecurity Knowledge Base",
-   "Lampiran C. Strategi Document Processing",
-   "Lampiran D. Strategi Chunking Dan Retrieval",
-   "Lampiran E. Pemilihan Local Embedding Model",
-   "Lampiran F. Metodologi Benchmark Dan Evaluasi RAG",
-   "Lampiran G. Contoh Desain Ground Truth Dataset",
-   "Lampiran H. Strategi Penelitian Dan Potensi Novelty",
-   "Lampiran I. Software Dan Tools Utama",
-   "Lampiran J. Paket Source Code Pendamping Buku",
-   "Daftar Pustaka"
+   {
+    "judul": "Bab 1. Paradigma Retrieval-Augmented Generation Untuk Cybersecurity",
+    "bagian": [
+     "Pengantar modul",
+     "1.1. Mengapa Large Language Model Membutuhkan RAG?",
+     "1.2. Memahami Arsitektur Retrieval-Augmented Generation",
+     "1.3. Memahami Embedding dan Information Retrieval",
+     "1.4. Arsitektur Local Cybersecurity RAG",
+     "1.5. Keamanan, Etika, dan Keterbatasan RAG"
+    ]
+   },
+   {
+    "judul": "Bab 2. Instalasi Dan Konfigurasi Postgresql/Pgvector Di Ubuntu Server",
+    "bagian": [
+     "Pengantar modul",
+     "2.1. Menyiapkan Infrastruktur Local RAG Server",
+     "2.2. Instalasi PostgreSQL dan pgvector",
+     "2.3. Merancang Database Schema untuk Cybersecurity Knowledge Base",
+     "2.4. Python Database Programming dengan PostgreSQL",
+     "2.5. Database Security, Backup, Restore, dan Performance Monitoring"
+    ]
+   },
+   {
+    "judul": "Bab 3. Membangun Cybersecurity Knowledge Base Dari Sumber Primer",
+    "bagian": [
+     "Pengantar modul",
+     "3.1. Merancang Struktur Cybersecurity Knowledge Base",
+     "3.2. Mengumpulkan Dokumentasi Cybersecurity yang Kredibel",
+     "3.3. Python Scripting untuk Automated Knowledge Collection",
+     "3.4. Membangun Cybersecurity Corpus yang Terstruktur",
+     "3.5. Corpus Quality Control dan Knowledge Base Audit"
+    ]
+   },
+   {
+    "judul": "Bab 4. Python Scripting Untuk Konversi PDF Ke Markdown Dan Document Processing",
+    "bagian": [
+     "Pengantar modul",
+     "4.1. Memahami Karakteristik PDF sebagai Sumber Knowledge Base",
+     "4.2. Instalasi dan Penggunaan Document Processing Tools",
+     "4.3. Membangun Python PDF-to-Markdown Converter",
+     "4.4. Text Cleaning, Semantic Chunking, dan Metadata Enrichment",
+     "4.5. Membangun Automated Document Processing Pipeline"
+    ]
+   },
+   {
+    "judul": "Bab 5. Membangun Embedding Pipeline Dengan Ollama Dan Pgvector",
+    "bagian": [
+     "Pengantar modul",
+     "5.1. Memilih dan Mengoperasikan Local Embedding Model",
+     "5.2. Python Programming Menggunakan Ollama Embedding API",
+     "5.3. Menyimpan Embedding dan Metadata dalam PostgreSQL/ pgvector",
+     "5.4. Vector Indexing dan Similarity Search",
+     "5.5. Benchmark Embedding Model dan Vector Database"
+    ]
+   },
+   {
+    "judul": "Bab 6. Membangun RAG Engine Sendiri Menggunakan Python",
+    "bagian": [
+     "Pengantar modul",
+     "6.1. Membangun Semantic Search Engine",
+     "6.2. Membangun Lexical Search dan Hybrid Retrieval",
+     "6.3. Implementasi Reranking dan Context Optimization",
+     "6.4. Mengembangkan Evidence-Based Answer Generation",
+     "6.5. Membangun Local Cybersecurity RAG API"
+    ]
+   },
+   {
+    "judul": "Bab 7. Integrasi RAG Dengan Open Webui, Anythingllm, MCP, Dan n8n",
+    "bagian": [
+     "Pengantar modul",
+     "7.1. Membangun Knowledge Base Menggunakan Open WebUI",
+     "7.2. Membangun Cybersecurity Workspace Menggunakan AnythingLLM",
+     "7.3. Mengembangkan Custom RAG MCP Server Menggunakan Python",
+     "7.4. Membangun Automated RAG Workflow Menggunakan n8n",
+     "7.5. Integrasi dan Perbandingan Native RAG dengan Custom Python RAG"
+    ]
+   },
+   {
+    "judul": "Bab 8. Evidence-Based Security Analysis Dan Validasi Halusinasi AI",
+    "bagian": [
+     "Pengantar modul",
+     "8.1. AI-Assisted Security Analysis Berbasis Referensi",
+     "8.2. Membangun Ground Truth Dataset untuk Evaluasi RAG",
+     "8.3. Python Scripting untuk Evaluasi Retrieval dan Halusinasi AI",
+     "8.4. Mengamankan Cybersecurity Knowledge Base",
+     "8.5. Final Project: Evidence-Based AI Pentest Knowledge Assistant"
+    ]
+   },
+   {
+    "judul": "Lampiran A. Arsitektur Cybersecurity RAG Yang Dibangun",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran B. Sumber Cybersecurity Knowledge Base",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran C. Strategi Document Processing",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran D. Strategi Chunking Dan Retrieval",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran E. Pemilihan Local Embedding Model",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran F. Metodologi Benchmark Dan Evaluasi RAG",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran G. Contoh Desain Ground Truth Dataset",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran H. Strategi Penelitian Dan Potensi Novelty",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran I. Software Dan Tools Utama",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran J. Paket Source Code Pendamping Buku",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Daftar Pustaka",
+    "bagian": [
+     "Isi modul"
+    ]
+   }
   ]
  },
  {
   "id": "vulnerability-analysis",
   "judul": "AI Pentest: Vulnerability Analysis",
   "bab": [
-   "Bab 1. Paradigma AI-Assisted Vulnerability Assessment",
-   "Bab 2. Membangun Vulnerability Assessment Laboratory",
-   "Bab 3. Integrasi Security Tools Kali Linux Dengan Local AI",
-   "Bab 4. Python Scripting Untuk Analisis Hasil Security Testing",
-   "Bab 5. AI-Assisted HTTP Request, Response, Dan Web Security Analysis",
-   "Bab 6. Vulnerability Intelligence: CVE, CWE, CVSS, EPSS, Dan CISA KEV",
-   "Bab 7. False Positive Identification Dan Vulnerability Validation",
-   "Bab 8. Integrated AI Vulnerability Assessment Dan Final Project",
-   "Bab 9. Kesimpulan: Menuju Evidence-Based AI Vulnerability Management",
-   "Lampiran A. Arsitektur Sistem AI Vulnerability Assessment",
-   "Lampiran B. Security Tools Yang Digunakan",
-   "Lampiran C. Perbedaan CVE, CWE, CPE, CVSS, EPSS, Dan KEV",
-   "Lampiran D. Strategi AI-Assisted Vulnerability Analysis",
-   "Lampiran E. Strategi Klasifikasi Vulnerability Findings",
-   "Lampiran F. Desain Database Vulnerability Assessment",
-   "Lampiran G. Format Structured Vulnerability Finding",
-   "Lampiran H. Custom Vulnerability Assessment MCP Tools",
-   "Lampiran I. Strategi Validasi False Positive",
-   "Lampiran J. Metodologi Benchmark Dan Evaluasi AI",
-   "Lampiran K. Desain Ground Truth Dataset",
-   "Lampiran L. Potensi Penelitian Dan Novelty",
-   "Lampiran M. Software Dan Tools Utama",
-   "Lampiran N. Paket Source Code Pendamping Buku",
-   "Daftar Pustaka"
+   {
+    "judul": "Bab 1. Paradigma AI-Assisted Vulnerability Assessment",
+    "bagian": [
+     "Pengantar modul",
+     "1.1. Evolusi Vulnerability Assessment di Era Artificial Intelligence",
+     "1.2. Memahami Vulnerability, Weakness, Exposure, dan Security Risk",
+     "1.3. Memahami CVE, CWE, CPE, CVSS, EPSS, dan CISA KEV",
+     "1.4. Arsitektur Local AI Vulnerability Assessment",
+     "1.5. Metodologi, Etika, dan Keterbatasan AI Security Assessment"
+    ]
+   },
+   {
+    "judul": "Bab 2. Membangun Vulnerability Assessment Laboratory",
+    "bagian": [
+     "Pengantar modul",
+     "2.1. Menyiapkan Infrastruktur Vulnerability Assessment di Ubuntu Server 26.04",
+     "2.2. Membangun Server Korban Terisolasi",
+     "2.3. Membangun Vulnerable dan Hardened Reference Systems",
+     "2.4. Merancang Evidence Storage dan Vulnerability Database",
+     "2.5. Laboratory Acceptance Test dan Security Policy"
+    ]
+   },
+   {
+    "judul": "Bab 3. Integrasi Security Tools Kali Linux Dengan Local AI",
+    "bagian": [
+     "Pengantar modul",
+     "3.1. Instalasi dan Evaluasi Security Tools pada Kali Linux",
+     "3.2. Network dan Service Assessment Menggunakan Nmap",
+     "3.3. Web Vulnerability Assessment Menggunakan Nuclei dan Nikto",
+     "3.4. Web Security Assessment Menggunakan ZAP",
+     "3.5. Integrasi Security Tools dengan Kali MCP dan Local AI"
+    ]
+   },
+   {
+    "judul": "Bab 4. Python Scripting Untuk Analisis Hasil Security Testing",
+    "bagian": [
+     "Pengantar modul",
+     "4.1. Memahami Format Data Security Tools",
+     "4.2. Membangun Python Parser untuk Security Assessment",
+     "4.3. Vulnerability Finding Normalization dan Deduplication",
+     "4.4. Multi-Tool Evidence Correlation",
+     "4.5. AI-Assisted Security Findings Analysis"
+    ]
+   },
+   {
+    "judul": "Bab 5. AI-Assisted HTTP Request, Response, Dan Web Security Analysis",
+    "bagian": [
+     "Pengantar modul",
+     "5.1. Memahami HTTP sebagai Sumber Security Evidence",
+     "5.2. Mengumpulkan dan Mengolah HTTP Evidence dengan Python",
+     "5.3. AI-Assisted Security Header dan Configuration Analysis",
+     "5.4. Memahami Web Vulnerability Findings Berdasarkan Bukti",
+     "5.5. Membangun HTTP Security Analysis MCP"
+    ]
+   },
+   {
+    "judul": "Bab 6. Vulnerability Intelligence: CVE, CWE, CVSS, EPSS, Dan CISA KEV",
+    "bagian": [
+     "Pengantar modul",
+     "6.1. Membangun Vulnerability Intelligence Knowledge Base",
+     "6.2. Python Scripting untuk CVE dan CWE Analysis",
+     "6.3. CPE, Software Version, dan Vulnerability Applicability",
+     "6.4. CVSS v4.0, EPSS, KEV, dan Risk Prioritization",
+     "6.5. Membangun Vulnerability Intelligence MCP"
+    ]
+   },
+   {
+    "judul": "Bab 7. False Positive Identification Dan Vulnerability Validation",
+    "bagian": [
+     "Pengantar modul",
+     "7.1. Memahami Sumber False Positive dan False Negative",
+     "7.2. Membangun Evidence-Based Vulnerability Validation Engine",
+     "7.3. Validasi Kerentanan Menggunakan Server Korban Terisolasi",
+     "7.4. AI-Assisted False Positive Triage",
+     "7.5. Remediation Validation dan Retesting"
+    ]
+   },
+   {
+    "judul": "Bab 8. Integrated AI Vulnerability Assessment Dan Final Project",
+    "bagian": [
+     "Pengantar modul",
+     "8.1. Merancang Integrated Local AI Vulnerability Assessment",
+     "8.2. Membangun Vulnerability Assessment Workflow Menggunakan n8n",
+     "8.3. Automated Vulnerability Assessment Reporting",
+     "8.4. Benchmark dan Evaluasi Keakuratan AI Vulnerability Assessment",
+     "8.5. Final Project: Membangun Local AI Vulnerability Assessment Copilot"
+    ]
+   },
+   {
+    "judul": "Bab 9. Kesimpulan: Menuju Evidence-Based AI Vulnerability Management",
+    "bagian": [
+     "Pengantar modul",
+     "9.1. Dari Vulnerability Scanner Menuju Intelligent Security Assessment",
+     "9.2. Efektivitas dan Keterbatasan AI dalam Vulnerability Assessment",
+     "9.3. Pentingnya Evidence, Ground Truth, dan Human Validation",
+     "9.4. Kedaulatan Data dan Masa Depan Local AI Security Assessment",
+     "9.5. Roadmap Menuju Agentic Penetration Testing dan Continuous Security Assessment"
+    ]
+   },
+   {
+    "judul": "Lampiran A. Arsitektur Sistem AI Vulnerability Assessment",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran B. Security Tools Yang Digunakan",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran C. Perbedaan CVE, CWE, CPE, CVSS, EPSS, Dan KEV",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran D. Strategi AI-Assisted Vulnerability Analysis",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran E. Strategi Klasifikasi Vulnerability Findings",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran F. Desain Database Vulnerability Assessment",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran G. Format Structured Vulnerability Finding",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran H. Custom Vulnerability Assessment MCP Tools",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran I. Strategi Validasi False Positive",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran J. Metodologi Benchmark Dan Evaluasi AI",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran K. Desain Ground Truth Dataset",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran L. Potensi Penelitian Dan Novelty",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran M. Software Dan Tools Utama",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran N. Paket Source Code Pendamping Buku",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Daftar Pustaka",
+    "bagian": [
+     "Isi modul"
+    ]
+   }
   ]
  },
  {
   "id": "workflow",
   "judul": "AI Pentest: Workflow",
   "bab": [
-   "Bab 1. Paradigma AI-Assisted Penetration Testing Workflow",
-   "Bab 2. Membangun Integrated AI Pentest Infrastructure",
-   "Bab 3. Python Programming Untuk Pentest Workflow Engine",
-   "Bab 4. Membangun AI-Assisted Pentest Workflow Dengan n8n",
-   "Bab 5. Evidence Analysis, Vulnerability Correlation, Dan Risk Assessment",
-   "Bab 6. Automated Penetration Testing Reporting Menggunakan AI Lokal",
-   "Bab 7. Responsible AI, Audit Trail, Dan Security Governance",
-   "Bab 8. Final Project: Membangun Local AI Pentest Copilot Sendiri",
-   "Bab 9. Kesimpulan: Masa Depan AI-Assisted Penetration Testing",
-   "Lampiran A. Arsitektur Integrated Local AI Pentest Copilot",
-   "Lampiran B. Strategi Pembagian Pekerjaan Python, AI, MCP, Dan n8n",
-   "Lampiran C. Desain Pentest Workflow State Machine",
-   "Lampiran D. Modular n8n Workflow Yang Akan Dikembangkan",
-   "Lampiran E. Desain Database Integrated Pentest System",
-   "Lampiran F. Strategi Evidence Management",
-   "Lampiran G. Strategi Risk Assessment Dan Remediation",
-   "Lampiran H. Struktur Automated Pentest Report",
-   "Lampiran I. Responsible AI Dan Human Approval",
-   "Lampiran J. Desain Audit Trail",
-   "Lampiran K. Metodologi Benchmark Dan Evaluasi AI Pentest Copilot",
-   "Lampiran L. Desain Ground Truth Dataset Final Project",
-   "Lampiran M. Final Project Acceptance Criteria",
-   "Lampiran N. Potensi Penelitian Dan Novelty",
-   "Lampiran O. Software Dan Tools Utama",
-   "Lampiran P. Paket Source Code Pendamping Buku",
-   "Daftar Pustaka"
+   {
+    "judul": "Bab 1. Paradigma AI-Assisted Penetration Testing Workflow",
+    "bagian": [
+     "Pengantar modul",
+     "1.1. Evolusi Penetration Testing Menuju Agentic AI",
+     "1.2. Memahami End-to-End Penetration Testing Lifecycle",
+     "1.3. Arsitektur Integrated Local AI Pentest Copilot",
+     "1.4. Deterministic Workflow versus Agentic Workflow",
+     "1.5. Responsible AI, Governance, dan Human-in-the-Loop"
+    ]
+   },
+   {
+    "judul": "Bab 2. Membangun Integrated AI Pentest Infrastructure",
+    "bagian": [
+     "Pengantar modul",
+     "2.1. Menyiapkan Infrastruktur Ubuntu Server 26.04 LTS",
+     "2.2. Integrasi Seluruh AI Pentest Stack dengan Docker Compose",
+     "2.3. Integrasi Local LLM dan Cybersecurity Knowledge Base",
+     "2.4. Integrasi Secure MCP Gateway dan Kali Linux",
+     "2.5. Infrastructure Validation, Backup, Restore, dan Troubleshooting"
+    ]
+   },
+   {
+    "judul": "Bab 3. Python Programming Untuk Pentest Workflow Engine",
+    "bagian": [
+     "Pengantar modul",
+     "3.1. Merancang Pentest Workflow State Machine",
+     "3.2. Membangun Python Task Orchestration Engine",
+     "3.3. Integrasi Ollama, RAG, dan MCP Menggunakan Python",
+     "3.4. Membangun Pentest Workflow REST API",
+     "3.5. Workflow Persistence, Error Handling, dan Automated Testing"
+    ]
+   },
+   {
+    "judul": "Bab 4. Membangun AI-Assisted Pentest Workflow Dengan n8n",
+    "bagian": [
+     "Pengantar modul",
+     "4.1. Konfigurasi n8n untuk Local AI Workflow Automation",
+     "4.2. Integrasi Ollama, Python API, RAG, dan MCP dengan n8n",
+     "4.3. Membangun Modular AI-Assisted Assessment Workflow",
+     "4.4. Membangun Human Approval dan Human Validation Workflow",
+     "4.5. Workflow Error Handling, Recovery, dan Monitoring"
+    ]
+   },
+   {
+    "judul": "Bab 5. Evidence Analysis, Vulnerability Correlation, Dan Risk Assessment",
+    "bagian": [
+     "Pengantar modul",
+     "5.1. Membangun Centralized Security Evidence Management",
+     "5.2. Python Scripting untuk Multi-Source Evidence Correlation",
+     "5.3. AI-Assisted Evidence Analysis Menggunakan Local LLM dan RAG",
+     "5.4. Risk Assessment dan Remediation Prioritization",
+     "5.5. Human Validation dan Remediation Decision Support"
+    ]
+   },
+   {
+    "judul": "Bab 6. Automated Penetration Testing Reporting Menggunakan AI Lokal",
+    "bagian": [
+     "Pengantar modul",
+     "6.1. Merancang Struktur Penetration Testing Report Profesional",
+     "6.2. Membangun Structured Report Data Model",
+     "6.3. AI-Assisted Technical Writing dan Executive Summary",
+     "6.4. Python Automated Report Generator",
+     "6.5. Automated Report Quality Assurance dan Reviewer Approval"
+    ]
+   },
+   {
+    "judul": "Bab 7. Responsible AI, Audit Trail, Dan Security Governance",
+    "bagian": [
+     "Pengantar modul",
+     "7.1. Threat Modeling untuk Integrated AI Pentest Copilot",
+     "7.2. Policy Enforcement, Scope Control, dan Least Privilege",
+     "7.3. Membangun Audit Trail dan Evidence Integrity",
+     "7.4. Human Approval, Accountability, dan Responsible AI Validation",
+     "7.5. Security Acceptance Test dan AI Governance Evaluation"
+    ]
+   },
+   {
+    "judul": "Bab 8. Final Project: Membangun Local AI Pentest Copilot Sendiri",
+    "bagian": [
+     "8.1. Merancang Integrated AI Pentest Copilot",
+     "8.2. Deployment dan Integrasi Seluruh Komponen",
+     "8.3. End-to-End AI-Assisted Assessment pada Isolated Laboratory",
+     "8.4. Benchmark, Ablation Study, dan Evaluasi Efektivitas AI",
+     "8.5. Source Code Packaging, Reproducibility, dan Final Acceptance"
+    ]
+   },
+   {
+    "judul": "Bab 9. Kesimpulan: Masa Depan AI-Assisted Penetration Testing",
+    "bagian": [
+     "Pengantar modul",
+     "9.1. Dari Pengguna Security Tools Menjadi Pengembang AI Cybersecurity",
+     "9.2. Efektivitas dan Keterbatasan AI Pentest Copilot",
+     "9.3. Kedaulatan Data dan Kemandirian Teknologi Cybersecurity",
+     "9.4. Responsible AI dan Masa Depan Human-AI Collaboration",
+     "9.5. Roadmap Penelitian dan Pengembangan AI Cybersecurity"
+    ]
+   },
+   {
+    "judul": "Lampiran A. Arsitektur Integrated Local AI Pentest Copilot",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran B. Strategi Pembagian Pekerjaan Python, AI, MCP, Dan n8n",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran C. Desain Pentest Workflow State Machine",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran D. Modular n8n Workflow Yang Akan Dikembangkan",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran E. Desain Database Integrated Pentest System",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran F. Strategi Evidence Management",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran G. Strategi Risk Assessment Dan Remediation",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran H. Struktur Automated Pentest Report",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran I. Responsible AI Dan Human Approval",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran J. Desain Audit Trail",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran K. Metodologi Benchmark Dan Evaluasi AI Pentest Copilot",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran L. Desain Ground Truth Dataset Final Project",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran M. Final Project Acceptance Criteria",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran N. Potensi Penelitian Dan Novelty",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran O. Software Dan Tools Utama",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Lampiran P. Paket Source Code Pendamping Buku",
+    "bagian": [
+     "Isi modul"
+    ]
+   },
+   {
+    "judul": "Daftar Pustaka",
+    "bagian": [
+     "Isi modul"
+    ]
+   }
   ]
  }
 ]

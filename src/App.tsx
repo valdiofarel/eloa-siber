@@ -1,22 +1,38 @@
 import { useEffect, useState } from 'react'
-import HalamanBuku from './Buku'
+import { Marked } from 'marked'
 import logo from './assets/logo.png'
+import BUKU from './data/buku.json'
 import { GLOSARIUM, LAB } from './data/glosarium'
-import type { Bidang, Pelajaran } from './data/tipe'
+import { pecah } from './data/pecah.js'
+import { ambilIsiBab } from './data/sumber'
 
-let MATERI: Bidang[] = []
-let SEMUA: { p: Pelajaran; b: Bidang; i: Bidang['ilmu'][number] }[] = []
+// Urutan belajar yang disarankan. Warna mengikuti logo.
+const TOPIK = [
+  ['penetration-test', 'Penetration Testing', 'kuning', 'Gambaran utuh pengujian keamanan berbantuan AI. Mulai dari sini.'],
+  ['osint', 'OSINT', 'hijau', 'Mengumpulkan dan memverifikasi informasi dari sumber terbuka.'],
+  ['vulnerability-analysis', 'Analisis Kerentanan', 'biru', 'Menemukan, menilai, dan memvalidasi kerentanan.'],
+  ['rag', 'RAG untuk Keamanan', 'oranye', 'Membangun basis pengetahuan keamanan untuk AI lokal.'],
+  ['mcp-dan-kali-linux', 'MCP dan Kali Linux', 'biru', 'Menghubungkan AI dengan alat keamanan secara terkendali.'],
+  ['workflow', 'Workflow Pentest', 'hijau', 'Merangkai semuanya menjadi alur kerja dan laporan.'],
+].flatMap(([id, nama, warna, deskripsi]) => {
+  const buku = BUKU.find((b) => b.id === id)
+  if (!buku) return []
+  // Nomor asli (n) dipakai sebagai kunci data, jadi lampiran tidak menggeser modul.
+  const semua = buku.bab.map((b, n) => ({ ...b, n }))
+  const modul = semua.filter((b) => b.judul.startsWith('Bab ')).map((b) => ({ ...b, judul: b.judul.replace(/^Bab (\d+)\./, 'Modul $1.') }))
+  const lampiran = semua.filter((b) => !b.judul.startsWith('Bab '))
+  return [{ id, nama, warna, deskripsi, judulBuku: buku.judul, modul, lampiran }]
+})
+type Topik = (typeof TOPIK)[number]
 
-export function pasangMateri(data: Bidang[]) {
-  MATERI = data
-  SEMUA = data.flatMap((b) => b.ilmu.flatMap((i) => i.pelajaran.map((p) => ({ p, b, i }))))
-}
+const kunci = (t: string, n: number, k: number) => `${t}/${n}/${k}`
+const SEMUA = TOPIK.flatMap((t) => t.modul.flatMap((m) => m.bagian.map((judul, k) => ({ t, m, k, judul, id: kunci(t.id, m.n, k) }))))
 
-function useSimpan<T>(kunci: string, awal: T) {
+function useSimpan<T>(nama: string, awal: T) {
   const [nilai, set] = useState<T>(() => {
-    try { const s = localStorage.getItem(kunci); return s ? (JSON.parse(s) as T) : awal } catch { return awal }
+    try { const s = localStorage.getItem(nama); return s ? (JSON.parse(s) as T) : awal } catch { return awal }
   })
-  useEffect(() => { try { localStorage.setItem(kunci, JSON.stringify(nilai)) } catch { /* penyimpanan tidak tersedia */ } }, [kunci, nilai])
+  useEffect(() => { try { localStorage.setItem(nama, JSON.stringify(nilai)) } catch { /* penyimpanan tidak tersedia */ } }, [nama, nilai])
   return [nilai, set] as const
 }
 
@@ -34,24 +50,28 @@ function useRute() {
 const MENU = [
   ['dasbor', 'Dasbor'],
   ['materi', 'Materi'],
-  ['buku', 'Buku'],
   ['peta', 'Peta belajar'],
   ['lab', 'Lab latihan'],
   ['glosarium', 'Glosarium'],
 ] as const
 
+// Alamat: t--topik, t--topik--modul, t--topik--modul--bagian
+const tautan = (t: string, n?: number, k?: number) => '#t--' + [t, n, k].filter((x) => x !== undefined).join('--')
+
 export default function App() {
   const rute = useRute()
   const sistem = matchMedia('(prefers-color-scheme: dark)').matches ? 'gelap' : 'terang'
-  const [tema, setTema] = useSimpan<string>('eloa-tema', sistem)
-  const [selesai, setSelesai] = useSimpan<string[]>('eloa-selesai', [])
-  const [catatan, setCatatan] = useSimpan<Record<string, string>>('eloa-catatan', {})
+  const [tema, setTema] = useSimpan<string>('eloq-tema', sistem)
+  const [selesai, setSelesai] = useSimpan<string[]>('eloq-selesai', [])
+  const [catatan, setCatatan] = useSimpan<Record<string, string>>('eloq-catatan', {})
 
   useEffect(() => { document.documentElement.dataset.tema = tema }, [tema])
 
-  const pelajaran = rute.startsWith('p-') ? SEMUA.find((x) => x.p.id === rute.slice(2)) : undefined
-  const bidang = rute.startsWith('b-') ? MATERI.find((b) => b.id === rute.slice(2)) : undefined
-  const aktif = rute.startsWith('buku-') ? 'buku' : pelajaran || bidang ? 'materi' : MENU.some(([id]) => id === rute) ? rute : 'dasbor'
+  const [awal, idTopik, no, ke] = rute.split('--')
+  const topik = awal === 't' ? TOPIK.find((t) => t.id === idTopik) : undefined
+  const modul = topik && [...topik.modul, ...topik.lampiran].find((m) => String(m.n) === no)
+  const k = Number(ke ?? 0)
+  const aktif = topik ? 'materi' : MENU.some(([id]) => id === rute) ? rute : 'dasbor'
 
   return (
     <div className="kerangka">
@@ -70,18 +90,18 @@ export default function App() {
         </button>
       </aside>
       <main>
-        {pelajaran ? (
+        {topik && modul && modul.bagian[k] !== undefined ? (
           <Baca
-            key={pelajaran.p.id}
-            p={pelajaran.p}
-            b={pelajaran.b}
-            sudah={selesai.includes(pelajaran.p.id)}
-            tandai={() => setSelesai((s) => (s.includes(pelajaran.p.id) ? s : [...s, pelajaran.p.id]))}
-            catatan={catatan[pelajaran.p.id] ?? ''}
-            tulis={(t) => setCatatan((c) => ({ ...c, [pelajaran.p.id]: t }))}
+            key={rute}
+            t={topik}
+            m={modul}
+            k={k}
+            sudah={selesai.includes(kunci(topik.id, modul.n, k))}
+            tandai={() => setSelesai((s) => [...new Set([...s, kunci(topik.id, modul.n, k)])])}
+            catatan={catatan[kunci(topik.id, modul.n, k)] ?? ''}
+            tulis={(isi) => setCatatan((c) => ({ ...c, [kunci(topik.id, modul.n, k)]: isi }))}
           />
-        ) : bidang ? <HalamanBidang b={bidang} selesai={selesai} />
-          : aktif === 'buku' ? <HalamanBuku rute={rute} />
+        ) : topik ? <HalamanTopik t={topik} selesai={selesai} />
           : aktif === 'materi' ? <Materi selesai={selesai} />
           : aktif === 'peta' ? <Peta selesai={selesai} />
           : aktif === 'lab' ? <Lab />
@@ -92,9 +112,9 @@ export default function App() {
   )
 }
 
-const hitung = (b: Bidang, selesai: string[]) => {
-  const ps = b.ilmu.flatMap((i) => i.pelajaran)
-  return { jadi: ps.filter((p) => selesai.includes(p.id)).length, total: ps.length }
+const hitung = (t: Topik, selesai: string[]) => {
+  const ps = SEMUA.filter((x) => x.t === t)
+  return { jadi: ps.filter((x) => selesai.includes(x.id)).length, total: ps.length }
 }
 
 function Bar({ nilai, total, warna }: { nilai: number; total: number; warna: string }) {
@@ -105,18 +125,18 @@ function Bar({ nilai, total, warna }: { nilai: number; total: number; warna: str
   )
 }
 
-function DaftarBidang({ selesai }: { selesai: string[] }) {
+function DaftarTopik({ selesai }: { selesai: string[] }) {
   return (
     <ul className="bidang">
-      {MATERI.map((b) => {
-        const h = hitung(b, selesai)
+      {TOPIK.map((t) => {
+        const h = hitung(t, selesai)
         return (
-          <li key={b.id}>
-            <a href={'#b-' + b.id} className={b.warna}>
-              <strong>{b.nama}</strong>
-              <span>{b.deskripsi}</span>
-              <Bar nilai={h.jadi} total={h.total} warna={b.warna} />
-              <em>{h.jadi} dari {h.total} pelajaran selesai</em>
+          <li key={t.id}>
+            <a href={tautan(t.id)} className={t.warna}>
+              <strong>{t.nama}</strong>
+              <span>{t.deskripsi}</span>
+              <Bar nilai={h.jadi} total={h.total} warna={t.warna} />
+              <em>{t.modul.length} modul, {h.jadi} dari {h.total} bagian selesai</em>
             </a>
           </li>
         )
@@ -126,8 +146,9 @@ function DaftarBidang({ selesai }: { selesai: string[] }) {
 }
 
 function Dasbor({ selesai }: { selesai: string[] }) {
-  const lanjut = SEMUA.find((x) => !selesai.includes(x.p.id))
-  const jadi = SEMUA.filter((x) => selesai.includes(x.p.id)).length
+  const lanjut = SEMUA.find((x) => !selesai.includes(x.id))
+  const jadi = SEMUA.filter((x) => selesai.includes(x.id)).length
+  const modulJadi = TOPIK.flatMap((t) => t.modul.map((m) => m.bagian.every((_, k) => selesai.includes(kunci(t.id, m.n, k))))).filter(Boolean).length
   return (
     <>
       <h1>Halo, mau belajar apa hari ini?</h1>
@@ -135,22 +156,22 @@ function Dasbor({ selesai }: { selesai: string[] }) {
         <div>
           {lanjut ? (
             <>
-              <p>{jadi ? 'Lanjutkan belajar' : 'Mulai dari pelajaran pertama'}</p>
-              <h2>{lanjut.p.judul}</h2>
-              <p>{lanjut.b.nama}, sekitar {lanjut.p.menit} menit</p>
-              <a className="tombol" href={'#p-' + lanjut.p.id}>Buka pelajaran</a>
+              <p>{jadi ? 'Lanjutkan belajar' : 'Mulai dari bagian pertama'}</p>
+              <h2>{lanjut.judul}</h2>
+              <p>{lanjut.t.nama}, {lanjut.m.judul}</p>
+              <a className="tombol" href={tautan(lanjut.t.id, lanjut.m.n, lanjut.k)}>Buka materi</a>
             </>
           ) : (
-            <><h2>Semua pelajaran selesai</h2><p>Lanjutkan dengan lab latihan.</p><a className="tombol" href="#lab">Buka lab</a></>
+            <><h2>Semua bagian selesai</h2><p>Lanjutkan dengan lab latihan.</p><a className="tombol" href="#lab">Buka lab</a></>
           )}
         </div>
         <dl>
-          <div><dt>Selesai</dt><dd>{jadi}/{SEMUA.length}</dd></div>
-          <div><dt>Menit belajar</dt><dd>{SEMUA.filter((x) => selesai.includes(x.p.id)).reduce((n, x) => n + x.p.menit, 0)}</dd></div>
+          <div><dt>Bagian selesai</dt><dd>{jadi}/{SEMUA.length}</dd></div>
+          <div><dt>Modul tuntas</dt><dd>{modulJadi}</dd></div>
         </dl>
       </section>
-      <h2>Bidang ilmu</h2>
-      <DaftarBidang selesai={selesai} />
+      <h2>Topik</h2>
+      <DaftarTopik selesai={selesai} />
     </>
   )
 }
@@ -158,132 +179,136 @@ function Dasbor({ selesai }: { selesai: string[] }) {
 function Materi({ selesai }: { selesai: string[] }) {
   const [cari, setCari] = useState('')
   const q = cari.trim().toLowerCase()
-  const hasil = SEMUA.filter((x) => (x.p.judul + ' ' + x.i.nama + ' ' + x.b.nama).toLowerCase().includes(q))
+  const hasil = q ? SEMUA.filter((x) => (x.judul + ' ' + x.m.judul + ' ' + x.t.nama).toLowerCase().includes(q)) : []
   return (
     <>
       <h1>Materi</h1>
-      <input type="search" placeholder="Cari pelajaran, misalnya: linux" value={cari} onChange={(e) => setCari(e.target.value)} aria-label="Cari pelajaran" />
+      <input type="search" placeholder="Cari judul bagian, misalnya: DNS" value={cari} onChange={(e) => setCari(e.target.value)} aria-label="Cari materi" />
       {q ? (
         hasil.length ? (
           <ul className="baris">
-            {hasil.map((x) => <li key={x.p.id}><a href={'#p-' + x.p.id}><span>{x.p.judul}</span><em>{x.b.nama}</em></a></li>)}
+            {hasil.slice(0, 40).map((x) => <li key={x.id}><a href={tautan(x.t.id, x.m.n, x.k)}><span>{x.judul}</span><em>{x.t.nama}</em></a></li>)}
           </ul>
-        ) : <p>Belum ada pelajaran dengan kata itu. Coba kata lain.</p>
-      ) : <DaftarBidang selesai={selesai} />}
+        ) : <p>Belum ada judul dengan kata itu. Coba kata lain.</p>
+      ) : <DaftarTopik selesai={selesai} />}
     </>
   )
 }
 
-function HalamanBidang({ b, selesai }: { b: Bidang; selesai: string[] }) {
+const Atribusi = () => (
+  <p className="atribusi">
+    Materi dari buku karya Onno W. Purbo, lisensi <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>.
+    Diubah: dipecah per modul dan bagian untuk eloq siber.
+  </p>
+)
+
+function HalamanTopik({ t, selesai }: { t: Topik; selesai: string[] }) {
   return (
     <>
-      <a className="balik" href="#materi">← Semua bidang</a>
-      <h1>{b.nama}</h1>
-      <p className="pengantar">{b.deskripsi}</p>
-      {b.ilmu.map((i) => (
-        <section key={i.nama}>
-          <h2>{i.nama}</h2>
+      <a className="balik" href="#materi">← Semua topik</a>
+      <h1>{t.nama}</h1>
+      <p className="pengantar">{t.deskripsi} Sumber: buku {t.judulBuku}.</p>
+      {t.modul.map((m) => (
+        <section key={m.n}>
+          <h2>{m.judul}</h2>
           <ul className="baris">
-            {i.pelajaran.map((p) => (
-              <li key={p.id}>
-                <a href={'#p-' + p.id}>
-                  <span className={'titik ' + b.warna + (selesai.includes(p.id) ? ' penuh' : '')} aria-hidden />
-                  <span>{p.judul}</span>
-                  <em>{selesai.includes(p.id) ? 'Selesai' : p.menit + ' menit'}</em>
-                </a>
-              </li>
-            ))}
-            {i.segera?.map((s) => (
-              <li key={s} className="nanti"><div><span className="titik" aria-hidden /><span>{s}</span><em>Segera</em></div></li>
-            ))}
+            {m.bagian.map((judul, k) => {
+              const ok = selesai.includes(kunci(t.id, m.n, k))
+              return (
+                <li key={k}>
+                  <a href={tautan(t.id, m.n, k)}>
+                    <span className={'titik ' + t.warna + (ok ? ' penuh' : '')} aria-hidden />
+                    <span className="judul">{judul}</span>
+                    {ok && <em>Selesai</em>}
+                  </a>
+                </li>
+              )
+            })}
           </ul>
         </section>
       ))}
-      {b.referensi.length > 0 && (
-        <>
-          <h2>Bacaan tambahan</h2>
-          <ul className="tautan">
-            {b.referensi.map((r) => <li key={r.url}><a href={r.url} target="_blank" rel="noreferrer">{r.nama}</a></li>)}
-          </ul>
-        </>
-      )}
+      <h2>Lampiran dan daftar pustaka</h2>
+      <ul className="baris">
+        {t.lampiran.map((m) => <li key={m.n}><a href={tautan(t.id, m.n, 0)}><span className="judul">{m.judul}</span></a></li>)}
+      </ul>
+      <Atribusi />
     </>
   )
 }
 
-function Baca({ p, b, sudah, tandai, catatan, tulis }: { p: Pelajaran; b: Bidang; sudah: boolean; tandai: () => void; catatan: string; tulis: (t: string) => void }) {
-  const [jawab, setJawab] = useState<Record<number, number>>({})
-  const semuaBenar = p.kuis.every((s, n) => jawab[n] === s.benar)
-  const urut = SEMUA.findIndex((x) => x.p.id === p.id)
-  const berikut = SEMUA[urut + 1]
+// HTML mentah di dalam buku ditampilkan sebagai teks, gambar dan tautan berbahaya dibuang.
+const aman = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+const md = new Marked({
+  renderer: {
+    html: ({ text }) => aman(text),
+    image: ({ text }) => aman(text),
+    link({ href, tokens }) {
+      const teks = this.parser.parseInline(tokens)
+      return /^https?:\/\//.test(href) ? `<a href="${aman(href)}" target="_blank" rel="noreferrer">${teks}</a>` : teks
+    },
+  },
+})
+
+function Baca({ t, m, k, sudah, tandai, catatan, tulis }: { t: Topik; m: Topik['modul'][number]; k: number; sudah: boolean; tandai: () => void; catatan: string; tulis: (s: string) => void }) {
+  const [isi, setIsi] = useState<string | null>()
+  useEffect(() => {
+    ambilIsiBab(`${t.id}-${m.n}`)
+      // Lampiran tidak dipecah, tampil utuh.
+      .then((teks) => setIsi(md.parse(m.judul.startsWith('Modul ') ? (pecah(teks)[k]?.isi ?? '') : teks) as string))
+      .catch(() => setIsi(null))
+  }, [t.id, m.n, m.judul, k])
+  const urut = SEMUA.findIndex((x) => x.id === kunci(t.id, m.n, k))
+  const lalu = urut > 0 ? SEMUA[urut - 1] : undefined
+  const berikut = urut >= 0 ? SEMUA[urut + 1] : undefined
+  const modul = m.judul.startsWith('Modul ')
   return (
     <article>
-      <a className="balik" href={'#b-' + b.id}>← {b.nama}</a>
-      <h1>{p.judul}</h1>
-      <p className="pengantar">Setelah ini kamu {p.tujuan.charAt(0).toLowerCase() + p.tujuan.slice(1)}</p>
-      <blockquote className={b.warna}><strong>Bayangkan begini</strong>{p.analogi}</blockquote>
-      {p.bagian.map((x) => (
-        <section key={x.judul}>
-          <h2>{x.judul}</h2>
-          <p>{x.isi}</p>
-          {x.daftar && <ul>{x.daftar.map((d) => <li key={d}>{d}</li>)}</ul>}
-          {x.kode && <pre><code>{x.kode}</code></pre>}
-        </section>
-      ))}
-      <h2>Giliranmu mencoba</h2>
-      <p>{p.praktik}</p>
-      <h2>Yang perlu diingat</h2>
-      <ul>{p.ringkasan.map((r) => <li key={r}>{r}</li>)}</ul>
-      <h2>Cek pemahaman</h2>
-      {p.kuis.map((s, n) => (
-        <fieldset key={s.tanya}>
-          <legend>{s.tanya}</legend>
-          {s.pilihan.map((o, k) => {
-            const dipilih = jawab[n] === k
-            return (
-              <button key={o} aria-pressed={dipilih} className={dipilih ? (k === s.benar ? 'benar' : 'salah') : ''} onClick={() => setJawab({ ...jawab, [n]: k })}>
-                {o}
-              </button>
-            )
-          })}
-          <p role="status">{jawab[n] === undefined ? '' : jawab[n] === s.benar ? 'Benar. ' + s.alasan : 'Belum tepat. Coba pilihan lain.'}</p>
-        </fieldset>
-      ))}
-      <label className="catatan">
-        Catatanmu
-        <textarea rows={4} value={catatan} onChange={(e) => tulis(e.target.value)} placeholder="Tulis dengan kata-katamu sendiri. Tersimpan otomatis di perangkat ini." />
-      </label>
+      <a className="balik" href={tautan(t.id)}>← {t.nama}</a>
+      <p className="pengantar">{modul ? `${m.judul} (bagian ${k + 1} dari ${m.bagian.length})` : t.judulBuku}</p>
+      <h1>{modul ? m.bagian[k] : m.judul}</h1>
+      {isi === undefined && <p role="status">Memuat materi…</p>}
+      {isi === null && <p role="status">Materi gagal dimuat. Periksa internet lalu muat ulang halaman.</p>}
+      {isi && <div className="isi-buku" dangerouslySetInnerHTML={{ __html: isi }} />}
+      <Atribusi />
+      {modul && isi && (
+        <>
+          <label className="catatan">
+            Catatanmu
+            <textarea rows={4} value={catatan} onChange={(e) => tulis(e.target.value)} placeholder="Tulis dengan kata-katamu sendiri. Tersimpan otomatis di perangkat ini." />
+          </label>
+          <div className="aksi">
+            <button className="tombol" disabled={sudah} onClick={tandai}>{sudah ? 'Sudah selesai ✓' : 'Tandai selesai'}</button>
+          </div>
+        </>
+      )}
       <div className="aksi">
-        <button className="tombol" disabled={sudah || !semuaBenar} onClick={tandai}>
-          {sudah ? 'Sudah selesai ✓' : semuaBenar ? 'Tandai selesai' : 'Jawab kuis untuk menyelesaikan'}
-        </button>
-        {berikut && <a href={'#p-' + berikut.p.id}>Berikutnya: {berikut.p.judul}</a>}
+        {lalu && <a href={tautan(lalu.t.id, lalu.m.n, lalu.k)}>← Sebelumnya</a>}
+        {berikut && <a href={tautan(berikut.t.id, berikut.m.n, berikut.k)}>Berikutnya: {berikut.judul}</a>}
       </div>
     </article>
   )
 }
 
 const TAHAP = [
-  ['Fondasi', 'Kenali konsep, aturan, dan cara jaringan bekerja.', ['dasar', 'jaringan']],
-  ['Bekal teknis', 'Kuasai terminal dan sedikit pemrograman.', ['linux', 'pemrograman']],
-  ['Pilih arah', 'Bertahan atau menguji serang. Cicipi keduanya.', ['blue', 'red']],
-  ['Gabungkan', 'Kolaborasi, otomasi, dan alat bantu.', ['purple', 'tools']],
+  ['Fondasi', 'Pahami metodologi, etika, dan lab pengujian.', ['penetration-test']],
+  ['Cari dan nilai', 'Kumpulkan informasi lalu analisis kerentanannya.', ['osint', 'vulnerability-analysis']],
+  ['Bekali AI', 'Beri AI pengetahuan dan akses alat yang terkendali.', ['rag', 'mcp-dan-kali-linux']],
+  ['Rangkai', 'Satukan menjadi alur kerja dan laporan.', ['workflow']],
 ] as const
 
 function Peta({ selesai }: { selesai: string[] }) {
   return (
     <>
       <h1>Peta belajar</h1>
-      <p className="pengantar">Urutan yang disarankan. Kamu boleh loncat, tetapi fondasi membuat sisanya jauh lebih mudah.</p>
+      <p className="pengantar">Urutan yang disarankan. Buku-buku ini mengandaikan kamu sudah mengenal dasar Linux, jaringan, dan Python.</p>
       <ol className="peta">
         {TAHAP.map(([nama, ket, ids]) => (
           <li key={nama}>
             <h2>{nama}</h2>
             <p>{ket}</p>
-            {ids.map((id) => {
-              const b = MATERI.find((x) => x.id === id)!
-              const h = hitung(b, selesai)
-              return <a key={id} className={'chip ' + b.warna} href={'#b-' + id}>{b.nama} ({h.jadi}/{h.total})</a>
+            {TOPIK.filter((t) => (ids as readonly string[]).includes(t.id)).map((t) => {
+              const h = hitung(t, selesai)
+              return <a key={t.id} className={'chip ' + t.warna} href={tautan(t.id)}>{t.nama} ({h.jadi}/{h.total})</a>
             })}
           </li>
         ))}
