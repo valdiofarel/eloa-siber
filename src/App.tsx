@@ -406,12 +406,12 @@ function Baca({ t, m, k, h, sudah, tandai, catatan, tulis }: { t: Topik; m: Topi
   const berikut = urut >= 0 ? SEMUA[urut + 1] : undefined
   const modul = m.judul.startsWith('Modul ')
   return (
-    <article>
+    <article className="baca">
       <a className="balik" href={tautan(t.id)}>← {t.nama}</a>
       <p className="pengantar">{modul ? `${m.judul} (bagian ${k + 1} dari ${m.bagian.length})` : t.judulBuku}</p>
       <h1>{modul ? m.bagian[k] : m.judul}</h1>
-      {isi === undefined && <p role="status">Memuat materi…</p>}
-      {isi === null && <p role="status">Materi gagal dimuat. Periksa internet lalu muat ulang halaman.</p>}
+      {isi === undefined && <p className="status-baca" role="status">Memuat materi…</p>}
+      {isi === null && <p className="status-baca status-gagal" role="status">Materi gagal dimuat. Periksa internet lalu muat ulang halaman.</p>}
       {total > 1 && (
         <div className="posisi">
           <span>Halaman {ini + 1} dari {total}</span>

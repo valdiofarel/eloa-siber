@@ -37,4 +37,9 @@ function csp(): Plugin {
   }
 }
 
-export default defineConfig({ base: '/', define: { __GAMBAR__: JSON.stringify(gambar) }, plugins: [react(), viteSingleFile(), csp()] })
+export default defineConfig({
+  base: '/',
+  server: { host: '0.0.0.0', port: 3000, allowedHosts: true },
+  define: { __GAMBAR__: JSON.stringify(gambar) },
+  plugins: [react(), viteSingleFile(), csp()],
+})
