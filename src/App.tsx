@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import DOMPurify from 'dompurify'
 import { Marked } from 'marked'
 import logo from './assets/logo.png'
@@ -7,6 +7,7 @@ import { GLOSARIUM, LAB } from './data/glosarium'
 import { halaman, pecah } from './data/pecah.js'
 import { DICEK, EVENT, TAHUNAN } from './data/event'
 import { ambilIsiBab } from './data/sumber'
+import Landing from './Landing'
 
 // Urutan belajar yang disarankan. Warna mengikuti logo.
 const TOPIK = [
@@ -59,7 +60,7 @@ const bacaRute = () => {
     const baru = lama.startsWith('t--') ? 'materi/' + lama.slice(3).split('--').join('/') : lama === 'gambar' ? 'kelola-gambar' : lama
     history.replaceState(null, '', '/' + baru)
   }
-  return location.pathname.replace(/^\/+|\/+$/g, '') || 'beranda'
+  return location.pathname.replace(/^\/+|\/+$/g, '')
 }
 
 function useRute() {
@@ -98,7 +99,38 @@ const MENU = [
 ] as const
 
 // Alamat: /materi/topik, /materi/topik/modul, /materi/topik/modul/bagian
-const tautan = (t: string, n?: number, k?: number) => '/materi/' + [t, n, k].filter((x) => x !== undefined).join('/')
+const tautan = (t: string, n?: number, k?: number) => (n === undefined ? '/topik/' + t : '/materi/' + [t, n, k].filter((x) => x !== undefined).join('/'))
+
+// Pita sutra: arus melintang yang terus bergeser. Seperempat resolusi, tanpa blur.
+function AuroraCanvas() {
+  const ref = useRef<HTMLCanvasElement>(null)
+  useEffect(() => {
+    const kanvas = ref.current
+    const c = kanvas && kanvas.getContext("2d")
+    if (kanvas == null || c == null) return
+    let bingkai = 0
+    const gambar = (ms: number) => {
+      const w = Math.ceil(kanvas.clientWidth / 4), h = Math.ceil(kanvas.clientHeight / 4)
+      if (kanvas.width - w || kanvas.height - h) { kanvas.width = w; kanvas.height = h }
+      const t = ms / 1000
+      const sudut = t * 0.45
+      const dx = Math.cos(sudut) * w * 0.55
+      const dy = Math.sin(sudut) * h * 0.45
+      const g = c.createLinearGradient(w * 0.5 - dx, h * 0.5 - dy, w * 0.5 + dx, h * 0.5 + dy)
+      const geser = 0.5 + 0.25 * Math.sin(t * 0.6)
+      g.addColorStop(0, "#DBEAFE")
+      g.addColorStop(Math.max(0.15, geser - 0.2), "#FAF9F5")
+      g.addColorStop(Math.min(0.85, geser + 0.2), "#E0F2FE")
+      g.addColorStop(1, "#FAF9F5")
+      c.fillStyle = g
+      c.fillRect(0, 0, w, h)
+      bingkai = requestAnimationFrame(gambar)
+    }
+    bingkai = requestAnimationFrame(gambar)
+    return () => cancelAnimationFrame(bingkai)
+  }, [])
+  return <canvas ref={ref} className="l-kanvas" aria-hidden="true" />
+}
 
 export default function App() {
   const rute = useRute()
@@ -111,9 +143,12 @@ export default function App() {
 
   const [awal, idTopik, no, ke, hal] = rute.split('/')
   const topik = awal === 'materi' ? TOPIK.find((t) => t.id === idTopik) : undefined
+  const silabus = awal === 'topik' ? TOPIK.find((t) => t.id === idTopik) : undefined
   const modul = topik && [...topik.modul, ...topik.lampiran].find((m) => String(m.n) === no)
   const k = Number(ke ?? 0)
-  const aktif = topik ? 'materi' : rute === 'kelola-gambar' || MENU.some(([id]) => id === rute) ? rute : 'beranda'
+  const aktif = topik || silabus ? 'materi' : rute === 'alur-belajar' ? 'peta' : rute === 'kelola-gambar' || MENU.some(([id]) => id === rute) ? rute : 'beranda'
+
+  if (rute === '') return <div className="l-bungkus"><AuroraCanvas /><Landing topik={TOPIK} total={SEMUA.length} /></div>
 
   return (
     <div className={'kerangka' + (samping ? '' : ' tutup') + (topik ? ' belajar' : '')}>
@@ -148,7 +183,7 @@ export default function App() {
             catatan={catatan[kunci(topik.id, modul.n, k)] ?? ''}
             tulis={(isi) => setCatatan((c) => ({ ...c, [kunci(topik.id, modul.n, k)]: isi }))}
           />
-        ) : topik ? <HalamanTopik t={topik} selesai={selesai} />
+        ) : topik || silabus ? <HalamanTopik key={(topik ?? silabus)!.id} t={(topik ?? silabus)!} selesai={selesai} />
           : aktif === 'materi' ? <Materi selesai={selesai} />
           : aktif === 'peta' ? <Peta selesai={selesai} />
           : aktif === 'event' ? <Acara />
@@ -201,14 +236,17 @@ function Beranda({ selesai }: { selesai: string[] }) {
   const modulJadi = TOPIK.flatMap((t) => t.modul.map((m) => m.bagian.every((_, k) => selesai.includes(kunci(t.id, m.n, k))))).filter(Boolean).length
   return (
     <>
-      <h1>Halo, mau belajar apa hari ini?</h1>
+      <h1>{jadi ? 'Lanjutkan progres belajarmu' : 'Siap mulai eksplorasi siber hari ini?'}</h1>
+      <p className="pengantar">{jadi}/{SEMUA.length} bagian selesai</p>
+      <Bar nilai={jadi} total={SEMUA.length} />
+      <br />
       <section className="lanjut">
         <div>
           {lanjut ? (
             <>
-              <p>{jadi ? 'Lanjutkan belajar' : 'Mulai dari bagian pertama'}</p>
-              <h2>{lanjut.judul}</h2>
-              <p>{lanjut.t.nama}, {lanjut.m.judul}</p>
+              <p>{lanjut.t.nama}</p>
+              <h2>{lanjut.judul === 'Pengantar' ? lanjut.m.judul : lanjut.judul}</h2>
+              {lanjut.judul !== 'Pengantar' && <p>{lanjut.m.judul}</p>}
               <a className="tombol" href={tautan(lanjut.t.id, lanjut.m.n, lanjut.k)}>Buka materi</a>
             </>
           ) : (
@@ -216,7 +254,6 @@ function Beranda({ selesai }: { selesai: string[] }) {
           )}
         </div>
         <dl>
-          <div><dt>Bagian selesai</dt><dd>{jadi}/{SEMUA.length}</dd></div>
           <div><dt>Modul selesai</dt><dd>{modulJadi}</dd></div>
         </dl>
       </section>
@@ -258,6 +295,8 @@ const Atribusi = ({ t, judul }: { t: Topik; judul?: string }) => {
 function HalamanTopik({ t, selesai }: { t: Topik; selesai: string[] }) {
   // Modul pertama yang belum tuntas langsung terbuka.
   const [buka] = useState(() => t.modul.find((m) => m.bagian.some((_, k) => !selesai.includes(kunci(t.id, m.n, k))))?.n)
+  const h = hitung(t, selesai)
+  const pertama = t.modul[0]
   return (
     <>
       <a className="balik" href="/materi">← Semua topik</a>
@@ -265,6 +304,9 @@ function HalamanTopik({ t, selesai }: { t: Topik; selesai: string[] }) {
         <div>
           <h1>{t.nama}</h1>
           <p className="pengantar">{t.deskripsi} Pilih modul untuk melihat isinya.</p>
+          <p>{t.modul.length} modul, {h.total} bagian, {h.jadi} selesai</p>
+          <Bar nilai={h.jadi} total={h.total} />
+          {pertama && <a className="tombol" href={tautan(t.id, pertama.n, 0)}>Mulai Bab 1</a>}
         </div>
         <Gambar nama={t.id} alt={'Ilustrasi ' + t.nama} kelas="gambar-kecil" />
       </header>
